@@ -1,0 +1,91 @@
+/**app.wxss - Minimalist Light Theme **/
+
+/* ==================== 页面基础样式 ==================== */
+page {
+  background-color: #F5F5F7; /* 经典浅灰背景 */
+  color: #1D1D1F; /* 深色文字，非纯黑 */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: 40rpx;
+}
+
+/* ==================== 极简卡片 ==================== */
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx; /* 更大的圆角 */
+  padding: 32rpx;
+  margin: 24rpx 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); /* 极淡的阴影 */
+  border: 1px solid rgba(0, 0, 0, 0.02); /* 极细的边框 */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:active {
+  transform: scale(0.995);
+}
+
+/* ==================== 极简按钮 ==================== */
+button {
+  border-radius: 44rpx !important; /* 全圆角胶囊样式 */
+  font-weight: 600 !important;
+  font-size: 32rpx !important;
+  padding: 28rpx 0 !important;
+  letter-spacing: 0.5px;
+  box-shadow: none !important;
+  border: none !important;
+  transition: opacity 0.2s !important;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+button::after {
+  display: none !important;
+}
+
+/* 主按钮 - 深黑 */
+.btn-primary {
+  background: #1D1D1F !important;
+  color: #FFFFFF !important;
+}
+
+/* 次要按钮 - 浅灰背景 */
+.btn-secondary {
+  background: #E5E5EA !important;
+  color: #1D1D1F !important;
+}
+
+/* 模拟/辅助按钮 - 纯白描边或浅色 */
+.btn-simulate {
+  background: #FFFFFF !important;
+  color: #007AFF !important; /* iOS 蓝 */
+  border: 1px solid #E5E5EA !important;
+}
+
+.btn-simulate.active {
+  background: #FFF9E6 !important;
+  color: #FF9500 !important; /* 橙色 */
+  border-color: #FF9500 !important;
+}
+
+/* ==================== 文本工具 ==================== */
+.text-xs { font-size: 20rpx; }
+.text-sm { font-size: 24rpx; }
+.text-md { font-size: 28rpx; }
+.text-lg { font-size: 32rpx; }
+.text-xl { font-size: 36rpx; }
+
+.font-bold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+
+.text-primary { color: #007AFF; }
+.text-success { color: #34C759; } /* iOS 绿 */
+.text-danger { color: #FF3B30; }  /* iOS 红 */
+.text-warning { color: #FF9500; }
+.text-secondary { color: #86868B; } /* 次要文字灰 */

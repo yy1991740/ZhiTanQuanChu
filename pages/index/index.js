@@ -1,0 +1,467 @@
+// pages/index/index.js
+const bluetoothManager = require('../../utils/bluetooth.js');
+
+Page({
+    data: {
+        // 蓝牙连接状态
+        bluetoothConnected: false,
+        bluetoothStatus: '未连接',
+
+        // 当前数据
+        currentSH: 0.000,
+        currentOPT: 0,
+        currentBAT: 0.0,
+
+        // 报警状态
+        isAlarm: false,
+        previousAlarmState: false,
+
+        // 电池电量图标
+        batteryIcon: '🔋',
+
+        // 历史数据（用于图表）
+        historyData: [],
+        maxHistoryLength: 60,
+
+        // 模拟数据定时器（开发阶段使用）
+        simulateTimer: null,
+        isSimulating: false,
+
+        // 图表配置
+        ec: {
+            onInit: null  // 将在onLoad中初始化
+        }
+    },
+
+    onLoad() {
+        console.log('页面加载');
+
+        // 设置蓝牙回调
+        this.setupBluetoothCallbacks();
+
+        // 初始化图表
+        this.initChart();
+    },
+
+    onUnload() {
+        // 清理定时器
+        if (this.data.simulateTimer) {
+            clearInterval(this.data.simulateTimer);
+        }
+    },
+
+    /**
+     * 设置蓝牙回调函数
+     */
+    setupBluetoothCallbacks() {
+        // 接收到数据时的回调
+        bluetoothManager.onDataReceived = (data) => {
+            this.handleNewData(data);
+        };
+
+        // 连接状态变化回调
+        bluetoothManager.onConnectionChange = (connected) => {
+            this.setData({
+                bluetoothConnected: connected,
+                bluetoothStatus: connected ? '已连接' : '未连接'
+            });
+
+            if (!connected) {
+                wx.showToast({
+                    title: '蓝牙已断开',
+                    icon: 'none'
+                });
+            }
+        };
+    },
+
+    /**
+     * 连接蓝牙设备
+     */
+    async connectBluetooth() {
+        wx.showLoading({ title: '初始化蓝牙...' });
+
+        try {
+            // 1. 初始化蓝牙
+            await bluetoothManager.initBluetooth();
+
+            wx.showLoading({ title: '搜索设备...' });
+
+            // 2. 搜索设备
+            const devices = await bluetoothManager.searchDevices();
+
+            wx.hideLoading();
+
+            if (devices.length === 0) {
+                wx.showModal({
+                    title: '未找到设备',
+                    content: '请确保设备已开启且在附近',
+                    showCancel: false
+                });
+                return;
+            }
+
+            // 3. 显示设备列表供用户选择
+            const deviceNames = devices.map(d => {
+                const name = d.name || d.localName;
+                if (name) {
+                    return name;
+                }
+                // 如果没有名称，显示 deviceId 的最后8位
+                const shortId = d.deviceId.slice(-8);
+                return `蓝牙设备 (${shortId})`;
+            });
+
+            console.log('【调试】设备列表:', deviceNames);
+
+            wx.showActionSheet({
+                itemList: deviceNames,
+                success: async (res) => {
+                    wx.showLoading({ title: '连接中...' });
+
+                    const selectedDevice = devices[res.tapIndex];
+
+                    try {
+                        await bluetoothManager.connectDevice(selectedDevice.deviceId);
+
+                        wx.hideLoading();
+                        wx.showToast({
+                            title: '连接成功',
+                            icon: 'success'
+                        });
+
+                        this.setData({
+                            bluetoothConnected: true,
+                            bluetoothStatus: '已连接'
+                        });
+                    } catch (err) {
+                        wx.hideLoading();
+                        wx.showModal({
+                            title: '连接失败',
+                            content: err.errMsg || '请重试',
+                            showCancel: false
+                        });
+                    }
+                }
+            });
+
+        } catch (err) {
+            wx.hideLoading();
+            console.error('蓝牙操作失败', err);
+
+            wx.showModal({
+                title: '蓝牙操作失败',
+                content: err.errMsg || '请检查蓝牙是否开启',
+                showCancel: false
+            });
+        }
+    },
+
+    /**
+     * 断开蓝牙连接
+     */
+    async disconnectBluetooth() {
+        await bluetoothManager.disconnect();
+        this.setData({
+            bluetoothConnected: false,
+            bluetoothStatus: '未连接'
+        });
+
+        wx.showToast({
+            title: '已断开连接',
+            icon: 'none'
+        });
+    },
+
+    /**
+     * 处理接收到的新数据
+     */
+    handleNewData(data) {
+        console.log('收到新数据:', data);
+
+        // 更新当前值
+        this.setData({
+            currentSH: data.SH.toFixed(3),
+            currentOPT: data.OPT,
+            currentBAT: data.BAT.toFixed(1)
+        });
+
+        // 更新电池图标
+        this.updateBatteryIcon(data.BAT);
+
+        // 检查报警
+        this.checkAlarm(data.SH);
+
+        // 添加到历史数据
+        this.addHistoryData(data);
+    },
+
+    /**
+     * 更新电池图标
+     */
+    updateBatteryIcon(voltage) {
+        let icon = '🔋';
+        if (voltage < 3.3) {
+            icon = '🪫'; // 低电量
+        } else if (voltage > 4.0) {
+            icon = '🔋'; // 充电中
+        }
+
+        this.setData({ batteryIcon: icon });
+    },
+
+    /**
+     * 检查是否超标报警
+     */
+    checkAlarm(sh) {
+        const isAlarm = sh > 0.08;
+        const wasAlarm = this.data.previousAlarmState;
+
+        // 状态变化或持续超标时触发震动
+        if (isAlarm) {
+            // 首次超标或状态刚变为超标
+            if (!wasAlarm) {
+                console.log('触发报警震动 - 首次超标');
+                this.triggerVibration();
+
+                wx.showToast({
+                    title: '⚠️ 甲醛浓度超标！',
+                    icon: 'none',
+                    duration: 3000
+                });
+            } else {
+                // 持续超标时每5秒震动一次
+                const now = Date.now();
+                if (!this.lastVibrateTime || now - this.lastVibrateTime > 5000) {
+                    console.log('触发报警震动 - 持续超标');
+                    this.triggerVibration();
+                }
+            }
+        }
+
+        this.setData({
+            isAlarm,
+            previousAlarmState: isAlarm
+        });
+    },
+
+    /**
+     * 触发震动
+     */
+    triggerVibration() {
+        this.lastVibrateTime = Date.now();
+
+        wx.vibrateLong({
+            success: () => {
+                console.log('震动成功');
+            },
+            fail: (err) => {
+                console.error('震动失败', err);
+                // 尝试短震动
+                wx.vibrateShort({
+                    type: 'heavy',
+                    fail: (err2) => {
+                        console.error('短震动也失败', err2);
+                    }
+                });
+            }
+        });
+    },
+
+    /**
+     * 开始模拟数据（开发阶段使用）
+     */
+    startSimulation() {
+        if (this.data.isSimulating) {
+            return;
+        }
+
+        this.setData({ isSimulating: true });
+
+        const timer = setInterval(() => {
+            // 生成随机数据
+            const data = {
+                SH: parseFloat((Math.random() * 0.15).toFixed(3)),
+                OPT: Math.floor(Math.random() * 2000) + 1000,
+                BAT: parseFloat((3.3 + Math.random() * 0.8).toFixed(1)),
+                timestamp: Date.now()
+            };
+
+            this.handleNewData(data);
+        }, 1000);
+
+        this.setData({ simulateTimer: timer });
+
+        wx.showToast({
+            title: '模拟数据已启动',
+            icon: 'success'
+        });
+    },
+
+    /**
+     * 停止模拟数据
+     */
+    stopSimulation() {
+        if (this.data.simulateTimer) {
+            clearInterval(this.data.simulateTimer);
+            this.setData({
+                simulateTimer: null,
+                isSimulating: false
+            });
+
+            wx.showToast({
+                title: '模拟数据已停止',
+                icon: 'none'
+            });
+        }
+    },
+
+    /**
+     * 初始化图表
+     */
+    initChart() {
+        const echarts = require('../../components/ec-canvas/echarts');
+
+        this.setData({
+            ec: {
+                onInit: (canvas, width, height, dpr) => {
+                    // 使用官方ECharts创建图表实例
+                    const chart = echarts.init(canvas, null, {
+                        width: width,
+                        height: height,
+                        devicePixelRatio: dpr
+                    });
+                    canvas.setChart(chart);
+
+                    // 设置初始配置
+                    const option = {
+                        backgroundColor: 'transparent',
+                        grid: {
+                            top: 30,
+                            right: 20,
+                            bottom: 30,
+                            left: 50,
+                            containLabel: false
+                        },
+                        xAxis: {
+                            type: 'category',
+                            data: [],
+                            axisLine: {
+                                lineStyle: { color: '#4a90d9' }
+                            },
+                            axisLabel: {
+                                color: '#87ceeb',
+                                fontSize: 10
+                            },
+                            splitLine: { show: false }
+                        },
+                        yAxis: {
+                            type: 'value',
+                            max: 0.5,
+                            min: 0,
+                            axisLine: {
+                                lineStyle: { color: '#4a90d9' }
+                            },
+                            axisLabel: {
+                                color: '#87ceeb',
+                                fontSize: 10,
+                                formatter: '{value}'
+                            },
+                            splitLine: {
+                                lineStyle: { color: 'rgba(74, 144, 217, 0.2)' }
+                            }
+                        },
+                        series: [{
+                            type: 'line',
+                            data: [],
+                            smooth: true,
+                            symbol: 'circle',
+                            symbolSize: 6,
+                            lineStyle: {
+                                color: '#00ffff',
+                                width: 2
+                            },
+                            itemStyle: {
+                                color: '#00ffff'
+                            },
+                            areaStyle: {
+                                color: {
+                                    type: 'linear',
+                                    x: 0, y: 0, x2: 0, y2: 1,
+                                    colorStops: [
+                                        { offset: 0, color: 'rgba(0, 255, 255, 0.4)' },
+                                        { offset: 1, color: 'rgba(0, 255, 255, 0.05)' }
+                                    ]
+                                }
+                            },
+                            markLine: {
+                                silent: true,
+                                data: [{
+                                    yAxis: 0.08,
+                                    lineStyle: { color: '#ff4444', type: 'dashed' },
+                                    label: {
+                                        formatter: '报警阈值',
+                                        color: '#ff4444',
+                                        fontSize: 10
+                                    }
+                                }]
+                            }
+                        }]
+                    };
+
+                    chart.setOption(option);
+
+                    // 保存图表实例
+                    this.chart = chart;
+
+                    return chart;
+                }
+            }
+        });
+    },
+
+    /**
+     * 更新图表数据
+     */
+    updateChart() {
+        if (!this.chart) {
+            return;
+        }
+
+        // 提取数值数组和时间标签
+        const values = this.data.historyData.map(item => item.value);
+        const times = this.data.historyData.map(item => item.time);
+
+        // 更新图表
+        this.chart.setOption({
+            xAxis: {
+                data: times
+            },
+            series: [{
+                data: values
+            }]
+        });
+    },
+
+    /**
+     * 添加历史数据（重写以更新图表）
+     */
+    addHistoryData(data) {
+        const historyData = [...this.data.historyData];
+
+        historyData.push({
+            time: new Date().toLocaleTimeString(),
+            value: data.SH
+        });
+
+        // 保持最近60个数据点
+        if (historyData.length > this.data.maxHistoryLength) {
+            historyData.shift();
+        }
+
+        this.setData({ historyData }, () => {
+            // 数据更新后刷新图表
+            this.updateChart();
+        });
+    }
+});

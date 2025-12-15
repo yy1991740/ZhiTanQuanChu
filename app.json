@@ -1,0 +1,27 @@
+{
+    "pages": [
+        "pages/index/index"
+    ],
+    "window": {
+        "navigationBarTitleText": "甲醛检测",
+        "navigationBarBackgroundColor": "#ffffff",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F5F7",
+        "backgroundTextStyle": "dark",
+        "enablePullDownRefresh": false
+    },
+    "permission": {
+        "scope.userLocation": {
+            "desc": "用于蓝牙设备搜索定位"
+        },
+        "scope.bluetooth": {
+            "desc": "用于连接甲醛检测设备"
+        }
+    },
+    "requiredPrivateInfos": [
+        "getLocation"
+    ],
+    "lazyCodeLoading": "requiredComponents",
+    "sitemapLocation": "sitemap.json",
+    "style": "v2"
+}

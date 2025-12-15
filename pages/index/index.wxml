@@ -1,0 +1,75 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar">
+    <view class="status-item">
+      <text class="icon">{{bluetoothConnected ? '📡' : '⚫'}}</text>
+      <text class="status-text">{{bluetoothStatus}}</text>
+    </view>
+    <view class="status-item">
+      <text class="icon">{{batteryIcon}}</text>
+      <text class="status-text">{{currentBAT}}V</text>
+    </view>
+  </view>
+
+  <!-- 核心仪表盘 (垂直居中布局) -->
+  <view class="card dashboard {{isAlarm ? 'alarm' : 'safe'}}">
+    <view class="main-value">{{formaldehyde}}</view>
+    <view class="unit">甲醛浓度 (mg/m³)</view>
+    <view class="status-label {{isAlarm ? 'alarm' : 'safe'}}">
+      {{isAlarm ? '严重超标' : '空气优质'}}
+    </view>
+    <view class="threshold-hint">国标阈值: 0.08 mg/m³</view>
+  </view>
+
+  <!-- 传感器数据 (横向紧凑版) -->
+  <view class="card sensor-card compact">
+    <view class="sensor-item">
+      <text class="label">SH 原始值</text>
+      <text class="value">{{params.SH || 0}}</text>
+    </view>
+    <view class="sensor-divider"></view>
+    <view class="sensor-item">
+      <text class="label">OPT 抗干扰</text>
+      <text class="value">{{params.OPT || 0}}</text>
+    </view>
+  </view>
+
+  <!-- 历史趋势图 -->
+  <view class="card chart-card">
+    <view class="chart-title">
+      <text>历史趋势</text>
+    </view>
+    <view class="chart-container">
+      <ec-canvas 
+        id="mychart" 
+        canvas-id="mychart" 
+        ec="{{ ec }}">
+      </ec-canvas>
+    </view>
+  </view>
+
+  <!-- 操作按钮区 -->
+  <view class="action-buttons">
+    <button 
+      class="btn-primary" 
+      wx:if="{{!bluetoothConnected}}"
+      bindtap="connectBluetooth">
+      连接设备
+    </button>
+    <button 
+      class="btn-secondary" 
+      wx:if="{{bluetoothConnected}}"
+      bindtap="disconnectBluetooth">
+      断开连接
+    </button>
+    
+    <!-- 开发阶段：模拟数据按钮 -->
+    <button 
+      class="btn-simulate {{isSimulating ? 'active' : ''}}" 
+      wx:if="{{!bluetoothConnected}}"
+      bindtap="{{isSimulating ? 'stopSimulation' : 'startSimulation'}}">
+      {{isSimulating ? '⏸️ 停止模拟' : '▶️ 模拟数据'}}
+    </button>
+  </view>
+</view>
