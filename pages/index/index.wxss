@@ -1,165 +1,290 @@
-/* pages/index/index.wxss - Clean Minimalist */
-
-/* pages/index/index.wxss - Single Page Layout */
+/* pages/index/index.wxss - Premium Tech Design */
 
 .container {
-  height: 100vh; /* 强制全屏高度 */
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 24rpx 32rpx 40rpx; /* 调整内边距，底部留出安全区 */
-  background: #F5F5F7;
+  padding: 24rpx 32rpx 120rpx;
+  background: #F9FAFB;
   box-sizing: border-box;
-  overflow: hidden; /* 禁止滚动 */
+  overflow-y: auto;
 }
 
-/* ==================== 顶部状态栏 (紧凑版) ==================== */
+/* ==================== 顶部状态栏 (胶囊风格) ==================== */
 .status-bar {
-  flex: 0 0 auto; /* 不伸缩 */
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 10rpx 0;
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
 }
 
 .status-item {
   display: flex;
   align-items: center;
   gap: 12rpx;
-  background: #FFFFFF;
-  padding: 8rpx 20rpx;
-  border-radius: 30rpx;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 10rpx 24rpx;
+  border-radius: 40rpx;
+  backdrop-filter: blur(10px); /* 磨砂玻璃效果 (iOS支持) */
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.03);
 }
 
-.status-item .icon {
-  font-size: 32rpx;
-  color: #1D1D1F;
+
+/* CSS Icons */
+.status-icon-bluetooth {
+  display: flex;
+  align-items: flex-end;
+  gap: 2rpx;
+  height: 24rpx;
+  width: 24rpx;
+  margin-right: 8rpx;
+}
+
+.status-icon-bluetooth .bar {
+  width: 4rpx;
+  background: #E5E5EA;
+  border-radius: 2rpx;
+}
+
+.status-icon-bluetooth .bar-1 { height: 30%; }
+.status-icon-bluetooth .bar-2 { height: 60%; }
+.status-icon-bluetooth .bar-3 { height: 100%; }
+
+.status-icon-bluetooth.connected .bar {
+  background: #007AFF;
+}
+
+.status-icon-battery {
+  display: flex;
+  align-items: center;
+  gap: 1rpx;
+  margin-right: 8rpx;
+}
+
+.battery-body {
+  width: 36rpx;
+  height: 18rpx;
+  border: 2rpx solid #1D1D1F;
+  border-radius: 4rpx;
+  padding: 1rpx;
+  display: flex;
+  align-items: center;
+}
+
+.battery-level {
+  height: 100%;
+  background: #1D1D1F;
+  border-radius: 2rpx;
+}
+
+.battery-cap {
+  width: 3rpx;
+  height: 8rpx;
+  background: #1D1D1F;
+  border-radius: 0 2rpx 2rpx 0;
 }
 
 .status-text {
-  font-size: 24rpx;
-  color: #1D1D1F;
+  font-size: 26rpx;
+  color: #333333;
   font-weight: 500;
 }
 
-/* ==================== 核心仪表盘 (自适应垂直版) ==================== */
+/* ==================== 核心仪表盘 (Premium) ==================== */
 .dashboard {
-  flex: 0 0 auto; /* 固定高度/自适应内容 */
+  flex: 0 0 auto;
   background: #FFFFFF;
-  border-radius: 36rpx;
-  padding: 32rpx 0; /* 减少上下内边距 */
-  margin: 0 0 20rpx; /* 减少卡片间距 */
+  border-radius: 48rpx; /* 更加圆润 */
+  padding: 40rpx 0;
+  margin: 0 0 24rpx;
   display: flex;
-  flex-direction: column; /* 恢复垂直布局 */
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
   position: relative;
-  min-height: 380rpx; /* 给个最小高度 */
+  min-height: 300rpx;
+  overflow: hidden;
+  /* 极简背景渐变 */
+  background: radial-gradient(circle at 50% 0%, rgba(32, 226, 215, 0.05), transparent 70%);
 }
 
-/* 装饰性圆环 - 稍微缩小尺寸 */
+/* 高级仪表盘圆环 - 使用 Conic Gradient */
 .dashboard::before {
   content: '';
-  width: 340rpx;
-  height: 340rpx;
+  width: 380rpx;
+  height: 380rpx;
   border-radius: 50%;
-  border: 4rpx solid #F5F5F7;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  display: block !important; /* 强制显示 */
+  /* 默认灰色轨迹 */
+  background: conic-gradient(from 225deg, #E5E5EA 0%, #E5E5EA 270deg, transparent 270deg);
+  mask: radial-gradient(transparent 65%, black 66%); /* 遮罩做成圆环 */
+  -webkit-mask: radial-gradient(transparent 65%, black 66%);
+  opacity: 0.5;
+  z-index: 1;
 }
 
-/* 状态色圆环 */
+/* 安全状态 - 动态渐变环 */
 .dashboard.safe::after {
   content: '';
-  width: 340rpx;
-  height: 340rpx;
+  width: 380rpx;
+  height: 380rpx;
   border-radius: 50%;
-  border: 4rpx solid #34C759;
-  border-left-color: transparent;
-  border-bottom-color: transparent;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-45deg);
-  opacity: 0.8;
-  transition: border-color 0.3s ease;
-  display: block;
-}
-
-.dashboard.alarm::after {
-  content: '';
-  width: 340rpx;
-  height: 340rpx;
-  border-radius: 50%;
-  border: 4rpx solid #FF3B30;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  opacity: 0.8;
-  animation: pulse-ring 2s infinite;
-  display: block;
+  /* 青蓝渐变 */
+  background: conic-gradient(from 225deg, #20E2D7 0%, #007AFF 100deg, transparent 100deg);
+  mask: radial-gradient(transparent 65%, black 66%);
+  -webkit-mask: radial-gradient(transparent 65%, black 66%);
+  z-index: 2;
+  opacity: 1;
+  filter: drop-shadow(0 0 8rpx rgba(32, 226, 215, 0.4)); /* 霓虹光感 */
 }
 
-/* 移除左右布局的特定样式 */
-.dashboard-left, .dashboard-right {
-  display: contents; /* 让子元素直接受 Dashboard 控制 */
+/* 报警状态 */
+.dashboard.alarm::after {
+  content: '';
+  width: 380rpx; 
+  height: 380rpx;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(from 225deg, #FF9500 0%, #FF3B30 200deg, transparent 200deg);
+  mask: radial-gradient(transparent 65%, black 66%);
+  -webkit-mask: radial-gradient(transparent 65%, black 66%);
+  z-index: 2;
+  animation: pulse-glow 2s infinite;
 }
 
 .main-value {
-  font-size: 110rpx; /* 稍微缩小以适配垂直布局 */
+  font-size: 100rpx;
   font-weight: 500;
   color: #1D1D1F;
   line-height: 1;
-  font-family: -apple-system, sans-serif;
-  letter-spacing: -2px;
+  font-family: "DIN Condensed", "Impact", sans-serif; /* 尝试使用数字字体 */
+  letter-spacing: 2px;
   margin-top: 10rpx;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .unit {
-  font-size: 28rpx;
-  color: #86868B;
-  margin-top: 16rpx;
-  margin-left: 0;
-  position: relative;
-  z-index: 2;
+  font-size: 26rpx;
+  color: #8E8E93;
+  margin-top: 12rpx;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 3;
 }
 
 .status-label {
   margin-top: 36rpx;
-  padding: 10rpx 36rpx;
+  padding: 12rpx 40rpx;
   border-radius: 100rpx;
   font-size: 28rpx;
   font-weight: 600;
   text-align: center;
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  /* 玻璃拟态 */
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.dashboard.safe .status-label {
+  color: #007AFF;
 }
 
 .threshold-hint {
   font-size: 20rpx;
-  color: #AEAEB2;
-  margin-top: 16rpx;
-  position: relative;
-  z-index: 2;
-  display: block;
+  color: #C7C7CC;
+  margin-top: 20rpx;
+  z-index: 3;
 }
 
-/* ==================== 传感器卡片 (紧凑横排) ==================== */
+/* ==================== 数据面板 (主+次) ==================== */
+.data-panel {
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+}
+
+/* 主数据行 */
+.data-main {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  margin-bottom: 16rpx;
+}
+
+.main-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-label {
+  font-size: 22rpx;
+  color: #86868B;
+  margin-bottom: 8rpx;
+}
+
+.main-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+}
+
+.main-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #E5E5EA;
+}
+
+/* 次要数据行 */
+.data-secondary {
+  display: flex;
+  justify-content: space-between;
+}
+
+.sec-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sec-label {
+  font-size: 20rpx;
+  color: #AEAEB2;
+  margin-bottom: 4rpx;
+}
+
+.sec-value {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #666666;
+}
+
+/* ==================== 传感器卡片 ==================== */
 .sensor-card {
-  display: flex !important; /* 恢复显示 */
+  display: flex !important;
   flex-direction: row;
   justify-content: space-around;
   align-items: center;
-  padding: 20rpx !important;
-  margin-bottom: 20rpx !important;
-  border-radius: 24rpx;
+  padding: 24rpx !important;
+  margin-bottom: 24rpx !important;
+  border-radius: 36rpx;
   flex: 0 0 auto;
 }
 
@@ -167,60 +292,56 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8rpx;
-  border: none !important;
-  padding: 0 !important;
+  gap: 6rpx;
 }
 
 .sensor-item .label {
-  font-size: 24rpx;
-  color: #86868B;
+  font-size: 22rpx;
+  color: #AEAEB2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .sensor-item .value {
-  font-size: 32rpx;
+  font-size: 34rpx;
   font-weight: 600;
-  color: #1D1D1F;
+  color: #333333;
 }
 
 .sensor-divider {
   width: 1px;
-  height: 40rpx;
-  background: #E5E5EA;
+  height: 50rpx;
+  background: #F0F0F0;
 }
 
-/* ==================== 图表卡片 (自适应撑满) ==================== */
+/* ==================== 图表卡片 ==================== */
 .chart-card {
-  flex: 1 1 auto; /* 自动撑满剩余空间 */
+  flex: 0 0 auto;
   background: #FFFFFF;
-  border-radius: 32rpx;
-  padding: 24rpx;
+  border-radius: 36rpx;
+  padding: 24rpx 32rpx;
   margin: 0 0 24rpx;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   display: flex;
   flex-direction: column;
-  min-height: 0; /* 关键：允许Flex子项压缩高度 */
-  position: relative; /* 确保定位上下文 */
+  height: 380rpx; /* 增加一点高度 */
+  position: relative;
   z-index: 1;
 }
 
 .chart-title {
-  flex: 0 0 auto;
-  font-size: 30rpx;
-  color: #1D1D1F;
+  font-size: 26rpx;
+  color: #86868B;
   font-weight: 600;
-  margin-bottom: 16rpx;
-  display: flex;
-  justify-content: space-between;
+  margin-bottom: 12rpx;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .chart-container {
-  flex: 1 1 auto; /* 图表容器自适应 */
+  flex: 1 1 auto;
   width: 100%;
-  height: 0; /* 关键：让Flex控制高度 */
-  min-height: 200rpx; /* 最小高度保护 */
-  position: relative; /* 确保canvas相对于此容器定位 */
-  overflow: hidden; /* 防止溢出 */
+  min-height: 0;
+  position: relative;
 }
 
 ec-canvas {
@@ -229,27 +350,22 @@ ec-canvas {
   display: block;
 }
 
-/* ==================== 按钮区 (底部横排) ==================== */
+/* ==================== 按钮区 ==================== */
 .action-buttons {
   flex: 0 0 auto;
   margin: 0;
   display: flex;
-  flex-direction: row; /* 横向排列 */
-  gap: 24rpx;
+  justify-content: center;  /* 居中 */
 }
 
 button {
-  flex: 1; /* 平分宽度 */
-  margin: 0 !important; /* 去掉默认边距 */
-  font-size: 30rpx !important;
-  padding: 24rpx 0 !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
+  min-width: 280rpx;
+  margin: 0 !important;
 }
 
-.btn-primary {
-  flex: 2; /* 主按钮稍宽 */
+/* 动画定义 */
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.4); }
+  70% { box-shadow: 0 0 0 20rpx rgba(255, 59, 48, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
 }
-

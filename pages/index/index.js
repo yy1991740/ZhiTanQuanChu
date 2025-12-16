@@ -23,6 +23,13 @@ Page({
         historyData: [],
         maxHistoryLength: 60,
 
+        // 统计数据（本次连接）
+        maxConcentration: 0,
+        minConcentration: Infinity,
+        avgConcentration: 0,
+        dataCount: 0,
+        totalConcentration: 0,
+
         // 模拟数据定时器（开发阶段使用）
         simulateTimer: null,
         isSimulating: false,
@@ -130,9 +137,15 @@ Page({
                             icon: 'success'
                         });
 
+                        // 重置统计数据
                         this.setData({
                             bluetoothConnected: true,
-                            bluetoothStatus: '已连接'
+                            bluetoothStatus: '已连接',
+                            maxConcentration: 0,
+                            minConcentration: Infinity,
+                            avgConcentration: 0,
+                            dataCount: 0,
+                            totalConcentration: 0
                         });
                     } catch (err) {
                         wx.hideLoading();
@@ -162,9 +175,16 @@ Page({
      */
     async disconnectBluetooth() {
         await bluetoothManager.disconnect();
+
+        // 重置统计数据
         this.setData({
             bluetoothConnected: false,
-            bluetoothStatus: '未连接'
+            bluetoothStatus: '未连接',
+            maxConcentration: 0,
+            minConcentration: Infinity,
+            avgConcentration: 0,
+            dataCount: 0,
+            totalConcentration: 0
         });
 
         wx.showToast({
@@ -179,11 +199,30 @@ Page({
     handleNewData(data) {
         console.log('收到新数据:', data);
 
-        // 更新当前值
+        const concentration = parseFloat(data.SH.toFixed(3));
+
+        // 更新统计数据
+        const newDataCount = this.data.dataCount + 1;
+        const newTotal = this.data.totalConcentration + concentration;
+        const newMax = Math.max(this.data.maxConcentration, concentration);
+        const newMin = Math.min(this.data.minConcentration, concentration);
+        const newAvg = (newTotal / newDataCount).toFixed(3);
+
+        // 更新当前值和统计
         this.setData({
             currentSH: data.SH.toFixed(3),
             currentOPT: data.OPT,
-            currentBAT: data.BAT.toFixed(1)
+            currentBAT: data.BAT.toFixed(1),
+            maxConcentration: newMax,
+            minConcentration: newMin,
+            avgConcentration: newAvg,
+            dataCount: newDataCount,
+            totalConcentration: newTotal,
+            // 添加 params 对象供 WXML 显示原始值
+            params: {
+                SH: data.SH.toFixed(3),
+                OPT: data.OPT
+            }
         });
 
         // 更新电池图标
@@ -217,24 +256,23 @@ Page({
         const isAlarm = sh > 0.08;
         const wasAlarm = this.data.previousAlarmState;
 
-        // 状态变化或持续超标时触发震动
+        // 状态变化或持续超标时触发
         if (isAlarm) {
-            // 首次超标或状态刚变为超标
-            if (!wasAlarm) {
-                console.log('触发报警震动 - 首次超标');
-                this.triggerVibration();
+            const now = Date.now();
 
-                wx.showToast({
-                    title: '⚠️ 甲醛浓度超标！',
-                    icon: 'none',
-                    duration: 3000
-                });
+            // 首次超标
+            if (!wasAlarm) {
+                console.log('触发报警 - 首次超标');
+                this.triggerVibration();
+                this.playAlarmSound();
+                this.lastAlarmSoundTime = now;
             } else {
-                // 持续超标时每5秒震动一次
-                const now = Date.now();
-                if (!this.lastVibrateTime || now - this.lastVibrateTime > 5000) {
-                    console.log('触发报警震动 - 持续超标');
+                // 持续超标时，每3秒震动和播放声音一次
+                if (!this.lastAlarmSoundTime || now - this.lastAlarmSoundTime > 3000) {
+                    console.log('触发报警 - 持续超标');
                     this.triggerVibration();
+                    this.playAlarmSound();
+                    this.lastAlarmSoundTime = now;
                 }
             }
         }
@@ -246,26 +284,63 @@ Page({
     },
 
     /**
-     * 触发震动
+     * 触发震动 (真机兼容版)
      */
     triggerVibration() {
         this.lastVibrateTime = Date.now();
 
-        wx.vibrateLong({
+        // 使用 vibrateShort 连续3次模拟长震动，兼容性更好
+        const vibrate = () => {
+            wx.vibrateShort({
+                type: 'heavy',
+                success: () => console.log('震动成功'),
+                fail: (err) => console.error('震动失败', err)
+            });
+        };
+
+        vibrate();
+        setTimeout(vibrate, 200);
+        setTimeout(vibrate, 400);
+    },
+
+    /**
+     * 测试震动 (调试用)
+     */
+    testVibration() {
+        console.log('手动测试震动');
+        wx.vibrateShort({
+            type: 'heavy',
             success: () => {
-                console.log('震动成功');
+                wx.showToast({ title: '震动成功', icon: 'success' });
             },
             fail: (err) => {
+                wx.showToast({ title: '震动失败: ' + err.errMsg, icon: 'none' });
                 console.error('震动失败', err);
-                // 尝试短震动
-                wx.vibrateShort({
-                    type: 'heavy',
-                    fail: (err2) => {
-                        console.error('短震动也失败', err2);
-                    }
-                });
             }
         });
+    },
+
+    /**
+     * 播放报警音
+     */
+    playAlarmSound() {
+        const audioContext = wx.createInnerAudioContext();
+        audioContext.src = '/audio/beep.wav';
+        audioContext.volume = 1.0;
+
+        audioContext.onPlay(() => {
+            console.log('报警音开始播放');
+        });
+
+        audioContext.onError((err) => {
+            console.error('报警音播放失败', err);
+        });
+
+        audioContext.onEnded(() => {
+            audioContext.destroy();
+        });
+
+        audioContext.play();
     },
 
     /**
@@ -276,7 +351,15 @@ Page({
             return;
         }
 
-        this.setData({ isSimulating: true });
+        // 重置统计数据
+        this.setData({
+            isSimulating: true,
+            maxConcentration: 0,
+            minConcentration: Infinity,
+            avgConcentration: 0,
+            dataCount: 0,
+            totalConcentration: 0
+        });
 
         const timer = setInterval(() => {
             // 生成随机数据

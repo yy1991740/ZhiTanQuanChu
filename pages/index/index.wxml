@@ -3,11 +3,22 @@
   <!-- 顶部状态栏 -->
   <view class="status-bar">
     <view class="status-item">
-      <text class="icon">{{bluetoothConnected ? '📡' : '⚫'}}</text>
+      <!-- 蓝牙状态图标 -->
+      <view class="status-icon-bluetooth {{bluetoothConnected ? 'connected' : ''}}">
+        <view class="bar bar-1"></view>
+        <view class="bar bar-2"></view>
+        <view class="bar bar-3"></view>
+      </view>
       <text class="status-text">{{bluetoothStatus}}</text>
     </view>
     <view class="status-item">
-      <text class="icon">{{batteryIcon}}</text>
+      <!-- 电池图标 -->
+      <view class="status-icon-battery">
+        <view class="battery-body">
+          <view class="battery-level" style="width: {{currentBAT >= 4.0 ? '100%' : (currentBAT - 3.0) * 100 + '%'}}"></view>
+        </view>
+        <view class="battery-cap"></view>
+      </view>
       <text class="status-text">{{currentBAT}}V</text>
     </view>
   </view>
@@ -22,16 +33,34 @@
     <view class="threshold-hint">国标阈值: 0.08 mg/m³</view>
   </view>
 
-  <!-- 传感器数据 (横向紧凑版) -->
-  <view class="card sensor-card compact">
-    <view class="sensor-item">
-      <text class="label">SH 原始值</text>
-      <text class="value">{{params.SH || 0}}</text>
+  <!-- 数据面板 -->
+  <view class="card data-panel">
+    <!-- 主数据行: SH 和 OPT -->
+    <view class="data-main">
+      <view class="main-item">
+        <text class="main-label">SH 原始值</text>
+        <text class="main-value">{{params.SH || 0}}</text>
+      </view>
+      <view class="main-divider"></view>
+      <view class="main-item">
+        <text class="main-label">OPT 抗干扰</text>
+        <text class="main-value">{{params.OPT || 0}}</text>
+      </view>
     </view>
-    <view class="sensor-divider"></view>
-    <view class="sensor-item">
-      <text class="label">OPT 抗干扰</text>
-      <text class="value">{{params.OPT || 0}}</text>
+    <!-- 次要数据行: 统计信息 -->
+    <view class="data-secondary">
+      <view class="sec-item">
+        <text class="sec-label">最高</text>
+        <text class="sec-value">{{maxConcentration === 0 ? '--' : maxConcentration}}</text>
+      </view>
+      <view class="sec-item">
+        <text class="sec-label">最低</text>
+        <text class="sec-value">{{(minConcentration === null || minConcentration > 9000) ? '--' : minConcentration}}</text>
+      </view>
+      <view class="sec-item">
+        <text class="sec-label">平均</text>
+        <text class="sec-value">{{avgConcentration == 0 ? '--' : avgConcentration}}</text>
+      </view>
     </view>
   </view>
 
@@ -58,18 +87,10 @@
       连接设备
     </button>
     <button 
-      class="btn-secondary" 
+      class="btn-primary" 
       wx:if="{{bluetoothConnected}}"
       bindtap="disconnectBluetooth">
       断开连接
-    </button>
-    
-    <!-- 开发阶段：模拟数据按钮 -->
-    <button 
-      class="btn-simulate {{isSimulating ? 'active' : ''}}" 
-      wx:if="{{!bluetoothConnected}}"
-      bindtap="{{isSimulating ? 'stopSimulation' : 'startSimulation'}}">
-      {{isSimulating ? '⏸️ 停止模拟' : '▶️ 模拟数据'}}
     </button>
   </view>
 </view>

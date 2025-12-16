@@ -1,0 +1,290 @@
+/* pages/profile/profile.wxss - Minimalist Design (Index Style) */
+
+.container {
+  min-height: 100vh;
+  background: #F9FAFB;
+  padding: 24rpx;
+  padding-bottom: 60rpx;
+}
+
+/* ==================== 通用区块样式 ==================== */
+.section {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.02);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+  padding-left: 4rpx;
+}
+
+.section-icon {
+  font-size: 36rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+}
+
+/* ==================== 意见反馈区域 ==================== */
+.feedback-section {
+  /* 统一 card 样式 */
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.feedback-input {
+  width: 100%;
+  min-height: 200rpx;
+  background: #F5F5F7; /* 浅灰背景 */
+  border-radius: 20rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+  color: #1D1D1F;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.input-placeholder {
+  color: #8E8E93;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 88rpx;
+  background: #1D1D1F; /* 纯黑按钮 */
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.submit-btn:active {
+  background: #333333;
+  transform: scale(0.99);
+}
+
+/* ==================== 产品推荐区域 ==================== */
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.product-card {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx;
+  background: #F9FAFB;
+  border-radius: 24rpx;
+}
+
+.product-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4rpx 0;
+}
+
+.product-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+}
+
+.product-desc {
+  font-size: 24rpx;
+  color: #8E8E93;
+  line-height: 1.4;
+  margin-top: 4rpx;
+  margin-bottom: auto; /* 推到底部 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.product-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1D1D1F; /* 黑色价格 */
+}
+
+.buy-btn {
+  padding: 10rpx 28rpx;
+  background: #E5E5EA; /* 浅灰按钮 */
+  color: #1D1D1F;
+  font-size: 24rpx;
+  font-weight: 600;
+  border-radius: 14rpx;
+  margin: 0 !important;
+  min-width: auto;
+}
+
+.buy-btn:active {
+  background: #D1D1D6;
+}
+
+/* ==================== 用户信息区域 ==================== */
+.user-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 32rpx;
+  box-sizing: border-box;
+  min-height: 300rpx; /* 给足高度 */
+}
+
+/* 未登录态 - 竖向布局 */
+.user-section.not-logged-in {
+  flex-direction: column;
+  gap: 48rpx;
+}
+
+/* 兼容性写法 */
+.user-header-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  width: 100%;
+}
+
+.avatar-placeholder {
+  width: 160rpx; /* 加大头像 */
+  height: 160rpx;
+  background: #F5F5F7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80rpx;
+  color: #C7C7CC;
+  box-shadow: inset 0 0 20rpx rgba(0,0,0,0.05);
+}
+
+.text-placeholder {
+  font-size: 36rpx;
+  color: #1D1D1F;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* 头像选择按钮 */
+.avatar-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  line-height: normal !important;
+}
+
+.avatar-btn::after {
+  display: none; /* 移除按钮边框 */
+}
+
+.avatar-preview {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: #F5F5F7;
+}
+
+.avatar-hint {
+  font-size: 24rpx;
+  color: #8E8E93;
+}
+
+/* 昵称输入框 */
+.nickname-input {
+  width: 80%;
+  height: 88rpx;
+  background: #F5F5F7;
+  border-radius: 44rpx;
+  text-align: center;
+  font-size: 32rpx;
+  color: #1D1D1F;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+
+.nickname-input::placeholder {
+  color: #C7C7CC;
+}
+
+.login-btn:active {
+  transform: scale(0.96);
+  background: #333333;
+}
+
+/* 已登录态 - 竖向居中 */
+.user-section:not(.not-logged-in) {
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.user-avatar {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  background: #F5F5F7;
+  border: 6rpx solid #FFFFFF;
+  box-shadow: 0 12rpx 36rpx rgba(0,0,0,0.1);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.user-nickname {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+}
+
+.user-id {
+  font-size: 24rpx;
+  color: #8E8E93;
+  background: #F2F2F7;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+}

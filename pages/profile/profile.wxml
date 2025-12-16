@@ -1,0 +1,98 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息区域 -->
+  <view class="section user-section {{!hasUserInfo ? 'not-logged-in' : ''}}">
+    <!-- 未登录状态: 头像选择 + 昵称输入 -->
+    <block wx:if="{{!hasUserInfo}}">
+      <view class="user-header-placeholder">
+        <!-- 点击选择头像 -->
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image 
+            wx:if="{{userInfo.avatarUrl}}" 
+            class="avatar-preview" 
+            src="{{userInfo.avatarUrl}}" 
+            mode="cover">
+          </image>
+          <view wx:else class="avatar-placeholder">📷</view>
+          <text class="avatar-hint">点击选择头像</text>
+        </button>
+        
+        <!-- 昵称输入框 -->
+        <input 
+          class="nickname-input" 
+          type="nickname" 
+          placeholder="点击输入昵称"
+          bindinput="onNicknameInput"
+          value="{{userInfo.nickName}}"
+        />
+      </view>
+    </block>
+    
+    <!-- 已登录状态 -->
+    <block wx:else>
+      <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
+      <view class="user-info">
+        <text class="user-nickname">{{userInfo.nickName}}</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 意见反馈区域 -->
+  <view class="section feedback-section">
+    <view class="section-header">
+      <text class="section-icon">💬</text>
+      <text class="section-title">意见反馈</text>
+    </view>
+    
+    <view class="feedback-form">
+      <textarea
+        class="feedback-input"
+        placeholder="请输入您的宝贵意见或建议..."
+        maxlength="200"
+        value="{{feedback}}"
+        bindinput="onFeedbackInput"
+        placeholder-class="input-placeholder"
+      ></textarea>
+      
+      <button 
+        class="submit-btn" 
+        bindtap="submitFeedback">
+        提交反馈
+      </button>
+    </view>
+  </view>
+
+  <!-- 周边产品推荐 -->
+  <view class="section products-section">
+    <view class="section-header">
+      <text class="section-icon">🛒</text>
+      <text class="section-title">周边产品推荐</text>
+    </view>
+
+    <view class="product-list">
+      <view 
+        class="product-card" 
+        wx:for="{{products}}" 
+        wx:key="id">
+        <image 
+          class="product-image" 
+          src="{{item.image}}" 
+          mode="aspectFill"
+        ></image>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.description}}</text>
+          <view class="product-footer">
+            <text class="product-price">{{item.price}}</text>
+            <button 
+              class="buy-btn" 
+              bindtap="onBuyTap"
+              data-id="{{item.id}}">
+              立即购买
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -234,6 +234,9 @@ class BluetoothManager {
             wx.getBLEDeviceServices({
                 deviceId,
                 success: (res) => {
+                    // 【调试】打印所有发现的服务
+                    console.log('【调试】发现的所有服务:', res.services.map(s => s.uuid));
+
                     // 查找目标服务
                     const service = res.services.find(s =>
                         s.uuid.toUpperCase().includes('FFE0')
@@ -241,9 +244,18 @@ class BluetoothManager {
 
                     if (service) {
                         this.serviceId = service.uuid;
+                        console.log('【调试】使用服务UUID:', this.serviceId);
                         resolve();
                     } else {
-                        reject(new Error('未找到目标服务'));
+                        // 如果没找到FFE0，使用第一个服务尝试
+                        console.log('【调试】未找到FFE0服务，尝试使用第一个服务');
+                        if (res.services.length > 0) {
+                            this.serviceId = res.services[0].uuid;
+                            console.log('【调试】使用备用服务UUID:', this.serviceId);
+                            resolve();
+                        } else {
+                            reject(new Error('未找到任何服务'));
+                        }
                     }
                 },
                 fail: reject
@@ -260,13 +272,26 @@ class BluetoothManager {
                 deviceId,
                 serviceId: this.serviceId,
                 success: (res) => {
+                    // 【调试】打印所有发现的特征值
+                    console.log('【调试】发现的所有特征值:', res.characteristics.map(c => ({
+                        uuid: c.uuid,
+                        properties: c.properties
+                    })));
+
                     // 查找可通知的特征值
-                    const characteristic = res.characteristics.find(c =>
+                    let characteristic = res.characteristics.find(c =>
                         c.properties.notify && c.uuid.toUpperCase().includes('FFE1')
                     );
 
+                    // 如果没找到FFE1，找任何可通知的特征值
+                    if (!characteristic) {
+                        characteristic = res.characteristics.find(c => c.properties.notify);
+                        console.log('【调试】未找到FFE1，使用备用特征值');
+                    }
+
                     if (characteristic) {
                         this.characteristicId = characteristic.uuid;
+                        console.log('【调试】使用特征值UUID:', this.characteristicId);
                         resolve();
                     } else {
                         reject(new Error('未找到可通知特征值'));
@@ -289,11 +314,15 @@ class BluetoothManager {
                 characteristicId: this.characteristicId,
                 state: true,
                 success: () => {
+                    console.log('【调试】通知已开启，开始监听数据...');
                     // 监听数据变化
                     wx.onBLECharacteristicValueChange(this._handleDataReceived.bind(this));
                     resolve();
                 },
-                fail: reject
+                fail: (err) => {
+                    console.error('【调试】开启通知失败:', err);
+                    reject(err);
+                }
             });
         });
     }
@@ -302,11 +331,16 @@ class BluetoothManager {
      * 处理接收到的数据
      */
     _handleDataReceived(res) {
+        // 【调试】打印接收到的原始数据
+        console.log('【调试】收到蓝牙数据, 长度:', res.value.byteLength);
+
         // 将ArrayBuffer转换为字符串
         const data = this._ab2str(res.value);
+        console.log('【调试】解码后的数据:', data);
 
         // 追加到缓冲区
         this.buffer += data;
+        console.log('【调试】当前缓冲区:', this.buffer);
 
         // 检查是否包含完整数据包（以\n结尾）
         if (this.buffer.includes('\n')) {
@@ -363,12 +397,16 @@ class BluetoothManager {
     }
 
     /**
-     * ArrayBuffer转字符串
+     * ArrayBuffer转字符串（小程序兼容版本）
      */
     _ab2str(buffer) {
-        const dataView = new DataView(buffer);
-        const decoder = new TextDecoder('utf-8');
-        return decoder.decode(dataView);
+        // 小程序不支持 TextDecoder，使用传统方式
+        const uint8Array = new Uint8Array(buffer);
+        let str = '';
+        for (let i = 0; i < uint8Array.length; i++) {
+            str += String.fromCharCode(uint8Array[i]);
+        }
+        return str;
     }
 }
 

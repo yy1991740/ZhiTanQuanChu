@@ -1,6 +1,8 @@
 {
     "pages": [
-        "pages/index/index"
+        "pages/index/index",
+        "pages/science/science",
+        "pages/profile/profile"
     ],
     "window": {
         "navigationBarTitleText": "甲醛检测",
@@ -9,6 +11,32 @@
         "backgroundColor": "#F5F5F7",
         "backgroundTextStyle": "dark",
         "enablePullDownRefresh": false
+    },
+    "tabBar": {
+        "color": "#999999",
+        "selectedColor": "#1D1D1F",
+        "borderStyle": "black",
+        "backgroundColor": "#ffffff",
+        "list": [
+            {
+                "pagePath": "pages/index/index",
+                "iconPath": "images/tab-monitor.png",
+                "selectedIconPath": "images/tab-monitor-active.png",
+                "text": "监测"
+            },
+            {
+                "pagePath": "pages/science/science",
+                "iconPath": "images/tab-science.png",
+                "selectedIconPath": "images/tab-science-active.png",
+                "text": "科普"
+            },
+            {
+                "pagePath": "pages/profile/profile",
+                "iconPath": "images/tab-profile.png",
+                "selectedIconPath": "images/tab-profile-active.png",
+                "text": "我的"
+            }
+        ]
     },
     "permission": {
         "scope.userLocation": {
