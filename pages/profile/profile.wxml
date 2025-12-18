@@ -1,98 +1,69 @@
 <!--pages/profile/profile.wxml-->
-<view class="container">
-  <!-- 用户信息区域 -->
-  <view class="section user-section {{!hasUserInfo ? 'not-logged-in' : ''}}">
-    <!-- 未登录状态: 头像选择 + 昵称输入 -->
-    <block wx:if="{{!hasUserInfo}}">
-      <view class="user-header-placeholder">
-        <!-- 点击选择头像 -->
-        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-          <image 
-            wx:if="{{userInfo.avatarUrl}}" 
-            class="avatar-preview" 
-            src="{{userInfo.avatarUrl}}" 
-            mode="cover">
-          </image>
-          <view wx:else class="avatar-placeholder">📷</view>
-          <text class="avatar-hint">点击选择头像</text>
-        </button>
-        
-        <!-- 昵称输入框 -->
-        <input 
-          class="nickname-input" 
-          type="nickname" 
-          placeholder="点击输入昵称"
-          bindinput="onNicknameInput"
-          value="{{userInfo.nickName}}"
-        />
-      </view>
-    </block>
+<page-meta page-style="{{ isDarkMode ? 'background-color: #000000' : 'background-color: #FFFFFF' }}" />
+<view class="container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- Top Navigation Bar Placeholder if using custom nav, but we use native for now -->
+  
+  <!-- Content -->
+  <view class="content">
     
-    <!-- 已登录状态 -->
-    <block wx:else>
-      <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
-      <view class="user-info">
-        <text class="user-nickname">{{userInfo.nickName}}</text>
-      </view>
-    </block>
-  </view>
-
-  <!-- 意见反馈区域 -->
-  <view class="section feedback-section">
-    <view class="section-header">
-      <text class="section-icon">💬</text>
-      <text class="section-title">意见反馈</text>
-    </view>
-    
-    <view class="feedback-form">
-      <textarea
-        class="feedback-input"
-        placeholder="请输入您的宝贵意见或建议..."
-        maxlength="200"
-        value="{{feedback}}"
-        bindinput="onFeedbackInput"
-        placeholder-class="input-placeholder"
-      ></textarea>
-      
-      <button 
-        class="submit-btn" 
-        bindtap="submitFeedback">
-        提交反馈
-      </button>
-    </view>
-  </view>
-
-  <!-- 周边产品推荐 -->
-  <view class="section products-section">
-    <view class="section-header">
-      <text class="section-icon">🛒</text>
-      <text class="section-title">周边产品推荐</text>
-    </view>
-
-    <view class="product-list">
-      <view 
-        class="product-card" 
-        wx:for="{{products}}" 
-        wx:key="id">
-        <image 
-          class="product-image" 
-          src="{{item.image}}" 
-          mode="aspectFill"
-        ></image>
-        <view class="product-info">
-          <text class="product-name">{{item.name}}</text>
-          <text class="product-desc">{{item.description}}</text>
-          <view class="product-footer">
-            <text class="product-price">{{item.price}}</text>
-            <button 
-              class="buy-btn" 
-              bindtap="onBuyTap"
-              data-id="{{item.id}}">
-              立即购买
-            </button>
-          </view>
+    <block wx:if="{{isLoggedIn}}">
+        <!-- User Profile Section -->
+        <view class="profile-header">
+        <view class="avatar-container">
+            <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+            <view class="status-dot"></view>
         </view>
-      </view>
-    </view>
+        <text class="user-name">{{userInfo.nickName}}</text>
+        <text class="user-email">{{userInfo.email}}</text>
+        </view>
+
+        <!-- Menu List -->
+        <view class="menu-list">
+        <block wx:for="{{menuList}}" wx:key="id">
+            <view class="menu-item" bindtap="onMenuTap" data-item="{{item}}">
+            <view class="menu-main">
+                <!-- Icon -->
+                <view class="menu-icon-box">
+                    <view class="css-icon icon-history" wx:if="{{item.id === 'history'}}">
+                        <view class="chart-bar b1"></view>
+                        <view class="chart-bar b2"></view>
+                        <view class="chart-bar b3"></view>
+                    </view>
+                    <view class="css-icon icon-feedback" wx:if="{{item.id === 'feedback'}}">
+                        <view class="bubble-body"></view>
+                        <view class="bubble-tail"></view>
+                    </view>
+                    <view class="css-icon icon-darkmode" wx:if="{{item.id === 'darkmode'}}">
+                        <view class="moon-shape"></view>
+                    </view>
+                    <view class="css-icon icon-logout" wx:if="{{item.id === 'logout'}}">
+                        <view class="power-circle"></view>
+                        <view class="power-line"></view>
+                    </view>
+                </view>
+                
+                <text class="menu-text">{{item.text}}</text>
+            </view>
+            
+            <view class="menu-right">
+                <text class="arrow" wx:if="{{item.showArrow}}">></text>
+                <text class="status-text" wx:if="{{item.id === 'darkmode'}}">{{isDarkMode ? '开' : '关'}}</text>
+            </view>
+            </view>
+        </block>
+        </view>
+    </block>
+
+    <block wx:else>
+        <view class="login-container">
+            <view class="login-header">
+                <image class="app-logo" src="/images/icons/logo.png" wx:if="{{false}}"></image> <!-- Placeholder -->
+                <view class="app-logo-text">空气监测</view>
+                <text class="login-desc">请登录以访问您的个人主页</text>
+            </view>
+            <button class="btn-primary" bindtap="login">微信一键登录</button>
+        </view>
+    </block>
+
   </view>
 </view>

@@ -37,7 +37,10 @@ Page({
         // 图表配置
         ec: {
             onInit: null  // 将在onLoad中初始化
-        }
+        },
+
+        // 深色模式
+        isDarkMode: false
     },
 
     onLoad() {
@@ -54,6 +57,34 @@ Page({
         // 清理定时器
         if (this.data.simulateTimer) {
             clearInterval(this.data.simulateTimer);
+        }
+    },
+
+    onShow() {
+        // 检测深色模式状态
+        const darkMode = wx.getStorageSync('darkMode') || false;
+        this.setData({ isDarkMode: darkMode });
+        wx.setNavigationBarColor({
+            frontColor: darkMode ? '#ffffff' : '#000000',
+            backgroundColor: darkMode ? '#000000' : '#ffffff',
+            animation: { duration: 200, timingFunc: 'easeIn' }
+        });
+        // 设置页面背景色
+        wx.setBackgroundColor({
+            backgroundColor: darkMode ? '#000000' : '#F5F5F7',
+            backgroundColorTop: darkMode ? '#000000' : '#F5F5F7',
+            backgroundColorBottom: darkMode ? '#000000' : '#F5F5F7'
+        });
+        // 设置 TabBar 样式
+        if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+            // Custom TabBar logic if existed
+        } else {
+            wx.setTabBarStyle({
+                backgroundColor: darkMode ? '#000000' : '#FFFFFF',
+                color: darkMode ? '#8E8E93' : '#999999',
+                selectedColor: darkMode ? '#FFFFFF' : '#1D1D1F',
+                borderStyle: 'black'
+            });
         }
     },
 

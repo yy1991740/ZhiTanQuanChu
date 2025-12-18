@@ -1,5 +1,6 @@
 <!--pages/science/science.wxml-->
-<view class="container">
+<page-meta page-style="{{ isDarkMode ? 'background-color: #000000' : 'background-color: #F9FAFB' }}" />
+<view class="container {{isDarkMode ? 'dark-mode' : ''}}">
   <view class="page-header">
     <text class="header-title">甲醛科普知识</text>
     <text class="header-subtitle">了解甲醛，守护健康</text>
@@ -12,7 +13,46 @@
       wx:key="id"
       bindtap="onArticleTap"
       data-id="{{item.id}}">
-      <view class="article-icon">{{item.icon}}</view>
+      <view class="article-icon">
+        <!-- Home Icon -->
+        <view class="css-icon icon-home" wx:if="{{item.iconId === 'home' || item.iconId === 'house'}}">
+          <view class="home-roof"></view>
+          <view class="home-body"></view>
+        </view>
+        <!-- Warning Icon -->
+        <view class="css-icon icon-warning" wx:if="{{item.iconId === 'warning'}}">
+          <view class="warning-triangle"></view>
+          <view class="warning-mark">!</view>
+        </view>
+        <!-- Document Icon -->
+        <view class="css-icon icon-document" wx:if="{{item.iconId === 'document'}}">
+          <view class="doc-body"></view>
+          <view class="doc-line l1"></view>
+          <view class="doc-line l2"></view>
+          <view class="doc-line l3"></view>
+        </view>
+        <!-- Leaf Icon -->
+        <view class="css-icon icon-leaf" wx:if="{{item.iconId === 'leaf'}}">
+          <view class="leaf-shape"></view>
+          <view class="leaf-stem"></view>
+        </view>
+        <!-- Child Icon -->
+        <view class="css-icon icon-child" wx:if="{{item.iconId === 'child'}}">
+          <view class="child-head"></view>
+          <view class="child-body"></view>
+        </view>
+        <!-- Lab Icon -->
+        <view class="css-icon icon-lab" wx:if="{{item.iconId === 'lab'}}">
+          <view class="flask-top"></view>
+          <view class="flask-body"></view>
+        </view>
+        <!-- Chart Icon -->
+        <view class="css-icon icon-chart" wx:if="{{item.iconId === 'chart'}}">
+          <view class="chart-bar cb1"></view>
+          <view class="chart-bar cb2"></view>
+          <view class="chart-bar cb3"></view>
+        </view>
+      </view>
       <view class="article-content">
         <view class="article-header">
           <text class="article-title">{{item.title}}</text>

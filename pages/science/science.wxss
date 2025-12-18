@@ -114,3 +114,214 @@
   line-height: 1;
   align-self: center;
 }
+
+/* ==================== CSS Icons ==================== */
+.css-icon {
+  position: relative;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Home Icon */
+.icon-home .home-roof {
+  width: 0;
+  height: 0;
+  border-left: 20rpx solid transparent;
+  border-right: 20rpx solid transparent;
+  border-bottom: 16rpx solid #1D1D1F;
+  position: absolute;
+  top: 4rpx;
+}
+.icon-home .home-body {
+  width: 28rpx;
+  height: 20rpx;
+  background: #1D1D1F;
+  position: absolute;
+  bottom: 6rpx;
+  border-radius: 2rpx;
+}
+
+/* Warning Icon */
+.icon-warning .warning-triangle {
+  width: 0;
+  height: 0;
+  border-left: 20rpx solid transparent;
+  border-right: 20rpx solid transparent;
+  border-bottom: 34rpx solid #FF9500;
+  position: absolute;
+}
+.icon-warning .warning-mark {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  position: absolute;
+  bottom: 6rpx;
+  z-index: 1;
+}
+
+/* Document Icon */
+.icon-document .doc-body {
+  width: 32rpx;
+  height: 40rpx;
+  border: 3rpx solid #1D1D1F;
+  border-radius: 4rpx;
+  position: absolute;
+}
+.icon-document .doc-line {
+  width: 18rpx;
+  height: 3rpx;
+  background: #1D1D1F;
+  position: absolute;
+  left: 7rpx;
+}
+.icon-document .l1 { top: 12rpx; }
+.icon-document .l2 { top: 20rpx; }
+.icon-document .l3 { top: 28rpx; width: 12rpx; }
+
+/* Leaf Icon */
+.icon-leaf .leaf-shape {
+  width: 24rpx;
+  height: 32rpx;
+  background: #34C759;
+  border-radius: 50% 0 50% 0;
+  transform: rotate(-30deg);
+  position: absolute;
+}
+.icon-leaf .leaf-stem {
+  width: 3rpx;
+  height: 16rpx;
+  background: #34C759;
+  position: absolute;
+  bottom: 4rpx;
+  right: 14rpx;
+  transform: rotate(-30deg);
+}
+
+/* Child Icon */
+.icon-child .child-head {
+  width: 18rpx;
+  height: 18rpx;
+  background: #1D1D1F;
+  border-radius: 50%;
+  position: absolute;
+  top: 6rpx;
+}
+.icon-child .child-body {
+  width: 24rpx;
+  height: 18rpx;
+  background: #1D1D1F;
+  border-radius: 12rpx 12rpx 0 0;
+  position: absolute;
+  bottom: 6rpx;
+}
+
+/* Lab Icon */
+.icon-lab .flask-top {
+  width: 12rpx;
+  height: 10rpx;
+  border: 3rpx solid #1D1D1F;
+  border-bottom: none;
+  position: absolute;
+  top: 6rpx;
+}
+.icon-lab .flask-body {
+  width: 28rpx;
+  height: 24rpx;
+  background: #007AFF;
+  border-radius: 4rpx 4rpx 10rpx 10rpx;
+  position: absolute;
+  bottom: 6rpx;
+}
+
+/* Chart Icon */
+.icon-chart {
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 8rpx;
+  box-sizing: border-box;
+}
+.icon-chart .chart-bar {
+  width: 8rpx;
+  background: #1D1D1F;
+  border-radius: 2rpx;
+}
+.cb1 { height: 40%; }
+.cb2 { height: 100%; }
+.cb3 { height: 70%; }
+
+/* ==================== Dark Mode Styles ==================== */
+.container.dark-mode {
+  background: #000000;
+}
+
+.dark-mode .page-header {
+  background: transparent;
+}
+
+.dark-mode .header-title {
+  color: #FFFFFF;
+}
+
+.dark-mode .header-subtitle {
+  color: #8E8E93;
+}
+
+.dark-mode .article-card {
+  background: #1C1C1E;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .article-card:active {
+  background: #2C2C2E;
+}
+
+.dark-mode .article-icon {
+  background: #2C2C2E;
+}
+
+.dark-mode .article-title {
+  color: #FFFFFF;
+}
+
+.dark-mode .article-date {
+  color: #636366;
+}
+
+.dark-mode .article-summary {
+  color: #8E8E93;
+}
+
+.dark-mode .article-arrow {
+  color: #636366;
+}
+
+/* Dark mode icon overrides */
+.dark-mode .icon-home .home-roof {
+  border-bottom-color: #FFFFFF;
+}
+.dark-mode .icon-home .home-body {
+  background: #FFFFFF;
+}
+
+.dark-mode .icon-document .doc-body {
+  border-color: #FFFFFF;
+}
+.dark-mode .icon-document .doc-line {
+  background: #FFFFFF;
+}
+
+.dark-mode .icon-child .child-head,
+.dark-mode .icon-child .child-body {
+  background: #FFFFFF;
+}
+
+.dark-mode .icon-lab .flask-top {
+  border-color: #FFFFFF;
+}
+
+.dark-mode .icon-chart .chart-bar {
+  background: #FFFFFF;
+}

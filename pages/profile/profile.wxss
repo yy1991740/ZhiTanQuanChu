@@ -1,290 +1,254 @@
-/* pages/profile/profile.wxss - Minimalist Design (Index Style) */
+/* pages/profile/profile.wxss */
 
 .container {
   min-height: 100vh;
-  background: #F9FAFB;
-  padding: 24rpx;
-  padding-bottom: 60rpx;
-}
-
-/* ==================== 通用区块样式 ==================== */
-.section {
   background: #FFFFFF;
-  border-radius: 32rpx;
-  padding: 32rpx;
-  margin-bottom: 24rpx;
-  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.02);
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-  margin-bottom: 24rpx;
-  padding-left: 4rpx;
-}
-
-.section-icon {
-  font-size: 36rpx;
-}
-
-.section-title {
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #1D1D1F;
-}
-
-/* ==================== 意见反馈区域 ==================== */
-.feedback-section {
-  /* 统一 card 样式 */
-}
-
-.feedback-form {
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 24rpx;
 }
 
-.feedback-input {
-  width: 100%;
-  min-height: 200rpx;
-  background: #F5F5F7; /* 浅灰背景 */
-  border-radius: 20rpx;
-  padding: 24rpx;
+.content {
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Profile Header */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40rpx;
+  margin-bottom: 80rpx;
+}
+
+.avatar-container {
+  position: relative;
+  margin-bottom: 24rpx;
+}
+
+.avatar {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+}
+
+.status-dot {
+  position: absolute;
+  bottom: 12rpx;
+  right: 12rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: #1D1D1F;
+  border: 4rpx solid #FFFFFF;
+  border-radius: 50%;
+}
+
+.user-name {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  margin-bottom: 8rpx;
+}
+
+.user-email {
   font-size: 28rpx;
-  color: #1D1D1F;
-  line-height: 1.6;
-  box-sizing: border-box;
-}
-
-.input-placeholder {
   color: #8E8E93;
 }
 
-.submit-btn {
+/* Menu List */
+.menu-list {
   width: 100%;
-  height: 88rpx;
-  background: #1D1D1F; /* 纯黑按钮 */
+  display: flex;
+  flex-direction: column;
+  gap: 40rpx;
+}
+
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+}
+
+.menu-main {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.menu-icon-box {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* background: #F2F2F7; Optional: background for icon box */
+  border-radius: 12rpx;
+}
+
+/* Common Icon Base */
+.css-icon {
+  position: relative;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* History / Chart Icon */
+.icon-history {
+  align-items: flex-end;
+  padding-bottom: 6rpx;
+  justify-content: space-between;
+  padding-left: 6rpx;
+  padding-right: 6rpx;
+  box-sizing: border-box;
+}
+.chart-bar {
+  width: 6rpx;
+  background: #1D1D1F;
+  border-radius: 2rpx;
+}
+.b1 { height: 40%; }
+.b2 { height: 100%; }
+.b3 { height: 70%; }
+
+/* Feedback / Bubble Icon */
+.icon-feedback .bubble-body {
+  width: 32rpx;
+  height: 24rpx;
+  border: 4rpx solid #1D1D1F;
+  border-radius: 6rpx;
+  position: relative;
+  z-index: 2;
+}
+.icon-feedback .bubble-tail {
+  position: absolute;
+  bottom: 8rpx;
+  right: 6rpx;
+  width: 0;
+  height: 0;
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  border-top: 10rpx solid #1D1D1F;
+  transform: rotate(-30deg);
+  z-index: 1;
+}
+
+/* Dark Mode / Moon Icon */
+.icon-darkmode .moon-shape {
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  box-shadow: -6rpx 2rpx 0 0 #1D1D1F; /* Crescent moon using shadow */
+  transform: rotate(-20deg);
+  margin-left: 8rpx; 
+  margin-bottom: 4rpx;
+}
+
+/* Logout / Power Icon */
+.icon-logout .power-circle {
+  width: 30rpx;
+  height: 30rpx;
+  border: 4rpx solid #FF3B30; /* Red for logout */
+  border-radius: 50%;
+  border-top-color: transparent; /* Open top */
+  position: absolute;
+  top: 6rpx;
+  box-sizing: border-box;
+  transform: rotate(0deg); 
+}
+.icon-logout .power-line {
+  width: 4rpx;
+  height: 14rpx;
+  background: #FF3B30;
+  position: absolute;
+  top: 4rpx;
+  border-radius: 2rpx;
+}
+
+/* Login View Styling */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh; /* Occupy significant vertical space */
+  width: 100%;
+}
+
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 80rpx;
+}
+
+.app-logo-text {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #1D1D1F;
+  margin-bottom: 16rpx;
+}
+
+.login-desc {
+  font-size: 32rpx;
+  color: #8E8E93;
+}
+
+
+/* ==================== Dark Mode Styles ==================== */
+.container.dark-mode {
+  background: #000000;
+}
+
+.dark-mode .content {
+  background: #000000;
+}
+
+.dark-mode .user-name,
+.dark-mode .menu-text,
+.dark-mode .app-logo-text {
   color: #FFFFFF;
-  font-size: 30rpx;
-  font-weight: 600;
-  border-radius: 20rpx;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.submit-btn:active {
-  background: #333333;
-  transform: scale(0.99);
+.dark-mode .user-email,
+.dark-mode .login-desc,
+.dark-mode .status-text {
+  color: #8E8E93;
 }
 
-/* ==================== 产品推荐区域 ==================== */
-.product-list {
-  display: flex;
-  flex-direction: column;
-  gap: 24rpx;
+.dark-mode .arrow {
+  color: #636366;
 }
 
-.product-card {
-  display: flex;
-  gap: 20rpx;
-  padding: 20rpx;
-  background: #F9FAFB;
-  border-radius: 24rpx;
+.dark-mode .status-dot {
+  background: #30D158; /* Green online indicator in dark mode */
+  border-color: #000000;
 }
 
-.product-image {
-  width: 160rpx;
-  height: 160rpx;
-  border-radius: 16rpx;
+/* Dark Mode Icon Overrides */
+.dark-mode .chart-bar {
   background: #FFFFFF;
-  flex-shrink: 0;
 }
 
-.product-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 4rpx 0;
+.dark-mode .icon-feedback .bubble-body {
+  border-color: #FFFFFF;
 }
 
-.product-name {
-  font-size: 30rpx;
-  font-weight: 600;
-  color: #1D1D1F;
+.dark-mode .icon-feedback .bubble-tail {
+  border-top-color: #FFFFFF;
 }
 
-.product-desc {
-  font-size: 24rpx;
-  color: #8E8E93;
-  line-height: 1.4;
-  margin-top: 4rpx;
-  margin-bottom: auto; /* 推到底部 */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+.dark-mode .icon-darkmode .moon-shape {
+  box-shadow: -6rpx 2rpx 0 0 #FFFFFF;
 }
 
-.product-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 16rpx;
-}
+/* Logout icon keeps red */
 
-.product-price {
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #1D1D1F; /* 黑色价格 */
-}
-
-.buy-btn {
-  padding: 10rpx 28rpx;
-  background: #E5E5EA; /* 浅灰按钮 */
-  color: #1D1D1F;
-  font-size: 24rpx;
-  font-weight: 600;
-  border-radius: 14rpx;
-  margin: 0 !important;
-  min-width: auto;
-}
-
-.buy-btn:active {
-  background: #D1D1D6;
-}
-
-/* ==================== 用户信息区域 ==================== */
-.user-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 60rpx 32rpx;
-  box-sizing: border-box;
-  min-height: 300rpx; /* 给足高度 */
-}
-
-/* 未登录态 - 竖向布局 */
-.user-section.not-logged-in {
-  flex-direction: column;
-  gap: 48rpx;
-}
-
-/* 兼容性写法 */
-.user-header-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24rpx;
-  width: 100%;
-}
-
-.avatar-placeholder {
-  width: 160rpx; /* 加大头像 */
-  height: 160rpx;
-  background: #F5F5F7;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 80rpx;
-  color: #C7C7CC;
-  box-shadow: inset 0 0 20rpx rgba(0,0,0,0.05);
-}
-
-.text-placeholder {
-  font-size: 36rpx;
-  color: #1D1D1F;
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-
-/* 头像选择按钮 */
-.avatar-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16rpx;
-  background: transparent !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: none !important;
-  line-height: normal !important;
-}
-
-.avatar-btn::after {
-  display: none; /* 移除按钮边框 */
-}
-
-.avatar-preview {
-  width: 160rpx;
-  height: 160rpx;
-  border-radius: 50%;
-  background: #F5F5F7;
-}
-
-.avatar-hint {
-  font-size: 24rpx;
-  color: #8E8E93;
-}
-
-/* 昵称输入框 */
-.nickname-input {
-  width: 80%;
-  height: 88rpx;
-  background: #F5F5F7;
-  border-radius: 44rpx;
-  text-align: center;
-  font-size: 32rpx;
-  color: #1D1D1F;
-  padding: 0 32rpx;
-  box-sizing: border-box;
-}
-
-.nickname-input::placeholder {
-  color: #C7C7CC;
-}
-
-.login-btn:active {
-  transform: scale(0.96);
-  background: #333333;
-}
-
-/* 已登录态 - 竖向居中 */
-.user-section:not(.not-logged-in) {
-  flex-direction: column;
-  gap: 24rpx;
-}
-
-.user-avatar {
-  width: 180rpx;
-  height: 180rpx;
-  border-radius: 50%;
-  background: #F5F5F7;
-  border: 6rpx solid #FFFFFF;
-  box-shadow: 0 12rpx 36rpx rgba(0,0,0,0.1);
-}
-
-.user-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12rpx;
-}
-
-.user-nickname {
-  font-size: 44rpx;
-  font-weight: 700;
-  color: #1D1D1F;
-}
-
-.user-id {
-  font-size: 24rpx;
-  color: #8E8E93;
-  background: #F2F2F7;
-  padding: 6rpx 20rpx;
-  border-radius: 20rpx;
-}

@@ -4,10 +4,10 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 24rpx 32rpx 120rpx;
+  padding: 12rpx 32rpx 100rpx; /* 减少顶部和底部padding，内容上移 */
   background: #F9FAFB;
   box-sizing: border-box;
-  overflow-y: auto;
+  overflow: hidden; /* 禁止滚动 */
 }
 
 /* ==================== 顶部状态栏 (胶囊风格) ==================== */
@@ -213,7 +213,8 @@
 /* ==================== 数据面板 (主+次) ==================== */
 .data-panel {
   padding: 20rpx 24rpx;
-  margin-bottom: 16rpx;
+  margin-bottom: 0; /* 移除间距，与图表卡片连接 */
+  border-radius: 32rpx 32rpx 0 0; /* 只保留顶部圆角 */
 }
 
 /* 主数据行 */
@@ -318,7 +319,7 @@
 .chart-card {
   flex: 0 0 auto;
   background: #FFFFFF;
-  border-radius: 36rpx;
+  border-radius: 0 0 36rpx 36rpx; /* 只保留底部圆角 */
   padding: 24rpx 32rpx;
   margin: 0 0 24rpx;
   display: flex;
@@ -352,10 +353,11 @@ ec-canvas {
 
 /* ==================== 按钮区 ==================== */
 .action-buttons {
-  flex: 0 0 auto;
+  flex: 1 1 auto; /* 填充剩余空间 */
   margin: 0;
   display: flex;
-  justify-content: center;  /* 居中 */
+  justify-content: center;  /* 水平居中 */
+  align-items: center; /* 垂直居中 */
 }
 
 button {
@@ -368,4 +370,108 @@ button {
   0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.4); }
   70% { box-shadow: 0 0 0 20rpx rgba(255, 59, 48, 0); }
   100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+}
+
+/* ==================== Dark Mode Styles ==================== */
+/* Override page background for dark mode */
+page.dark-mode-page {
+  background-color: #000000 !important;
+}
+
+.container.dark-mode {
+  background: #000000;
+}
+
+.dark-mode .status-item {
+  background: rgba(50, 50, 50, 0.8);
+}
+
+.dark-mode .status-text {
+  color: #FFFFFF;
+}
+
+.dark-mode .card,
+.dark-mode .dashboard {
+  background: #1C1C1E;
+}
+
+.dark-mode .main-value {
+  color: #FFFFFF;
+}
+
+.dark-mode .unit,
+.dark-mode .threshold-hint {
+  color: #8E8E93;
+}
+
+.dark-mode .status-label {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode .data-panel {
+  background: #1C1C1E;
+}
+
+.dark-mode .main-label,
+.dark-mode .sec-label {
+  color: #8E8E93;
+}
+
+.dark-mode .main-divider,
+.dark-mode .sensor-divider {
+  background: #3A3A3C;
+}
+
+.dark-mode .sensor-card {
+  background: #1C1C1E;
+}
+
+.dark-mode .sensor-item .label {
+  color: #8E8E93;
+}
+
+.dark-mode .sensor-item .value,
+.dark-mode .sec-value {
+  color: #FFFFFF;
+}
+
+.dark-mode .chart-card {
+  background: #1C1C1E;
+}
+
+.dark-mode .chart-title {
+  color: #8E8E93;
+}
+
+/* Dark mode battery icon */
+.dark-mode .battery-body {
+  border-color: #FFFFFF;
+}
+
+.dark-mode .battery-level {
+  background: #FFFFFF;
+}
+
+.dark-mode .battery-cap {
+  background: #FFFFFF;
+}
+
+/* Dark mode bluetooth bars */
+.dark-mode .status-icon-bluetooth .bar {
+  background: #8E8E93;
+}
+
+.dark-mode .status-icon-bluetooth.connected .bar {
+  background: #0A84FF;
+}
+
+/* Dark mode button - invert to white */
+.dark-mode .btn-primary {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+/* Dark mode action buttons area */
+.dark-mode .action-buttons {
+  background: #000000;
 }

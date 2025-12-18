@@ -1,124 +1,127 @@
 // pages/profile/profile.js
 Page({
     data: {
-        userInfo: {
-            avatarUrl: '',
-            nickName: ''
-        },
+        userInfo: null,
+        isLoggedIn: false,
+        isDarkMode: false,
         hasUserInfo: false,
-        feedback: '',
-        products: [
+        menuList: [
             {
-                id: 1,
-                name: '专业甲醛检测仪',
-                price: '¥299',
-                image: '/images/product-detector.png',
-                description: '高精度传感器，实时监测空气质量'
+                id: 'history',
+                icon: 'history',
+                text: '历史数据',
+                showArrow: true
             },
             {
-                id: 2,
-                name: '智能空气净化器',
-                price: '¥899',
-                image: '/images/product-purifier.png',
-                description: '多重过滤系统，有效去除甲醛和PM2.5'
+                id: 'feedback',
+                icon: 'feedback',
+                text: '用户反馈',
+                showArrow: true
             },
             {
-                id: 3,
-                name: '活性炭除醛包',
-                price: '¥59',
-                image: '/images/product-carbon.png',
-                description: '天然竹炭，吸附甲醛，环保无污染'
+                id: 'darkmode',
+                icon: 'darkmode',
+                text: '深色模式',
+                showArrow: false,
+                isSwitch: true
+            },
+            {
+                id: 'logout',
+                icon: 'logout',
+                text: '退出登录',
+                showArrow: false,
+                isLogout: true
             }
         ]
     },
 
-    /**
-     * 选择头像 (微信新API)
-     */
-    onChooseAvatar(e) {
-        const avatarUrl = e.detail.avatarUrl;
-        this.setData({
-            'userInfo.avatarUrl': avatarUrl
-        });
-
-        // 如果昵称也已填写，则标记为已登录
-        if (this.data.userInfo.nickName) {
-            this.setData({ hasUserInfo: true });
-            wx.showToast({ title: '登录成功', icon: 'success' });
-        }
+    onShow() {
+        // Load Dark Mode state from storage
+        const darkMode = wx.getStorageSync('darkMode') || false;
+        this.setData({ isDarkMode: darkMode });
+        this.applyTheme(darkMode);
     },
 
-    /**
-     * 输入昵称
-     */
-    onNicknameInput(e) {
-        const nickName = e.detail.value;
-        this.setData({
-            'userInfo.nickName': nickName
-        });
-
-        // 如果头像也已选择，则标记为已登录
-        if (this.data.userInfo.avatarUrl) {
-            this.setData({ hasUserInfo: true });
-            wx.showToast({ title: '登录成功', icon: 'success' });
-        }
-    },
-
-    /**
-     * 输入反馈内容
-     */
-    onFeedbackInput(e) {
-        this.setData({
-            feedback: e.detail.value
-        });
-    },
-
-    /**
-     * 提交反馈
-     */
-    submitFeedback() {
-        const feedback = this.data.feedback.trim();
-
-        if (!feedback) {
+    onMenuTap(e) {
+        const item = e.currentTarget.dataset.item;
+        if (item.id === 'logout') {
+            wx.showModal({
+                title: '退出登录',
+                content: '确定要退出当前账号吗？',
+                confirmText: '退出',
+                cancelText: '取消',
+                confirmColor: '#FF3B30',
+                success: (res) => {
+                    if (res.confirm) {
+                        this.setData({
+                            isLoggedIn: false,
+                            userInfo: null
+                        });
+                        wx.showToast({ title: '已退出登录', icon: 'none' });
+                    }
+                }
+            });
+        } else if (item.id === 'darkmode') {
+            // Toggle Dark Mode
+            const newMode = !this.data.isDarkMode;
+            this.setData({ isDarkMode: newMode });
+            wx.setStorageSync('darkMode', newMode);
+            this.applyTheme(newMode);
             wx.showToast({
-                title: '请输入反馈内容',
-                icon: 'none',
-                duration: 2000
+                title: newMode ? '深色模式已开启' : '浅色模式已开启',
+                icon: 'none'
             });
-            return;
-        }
-
-        // 模拟提交
-        wx.showLoading({ title: '提交中...' });
-
-        setTimeout(() => {
-            wx.hideLoading();
+        } else {
+            // Navigate or show placeholder
             wx.showToast({
-                title: '提交成功',
-                icon: 'success',
-                duration: 2000
+                title: `点击了 ${item.text}`,
+                icon: 'none'
             });
-
-            // 清空输入框
-            this.setData({
-                feedback: ''
-            });
-        }, 1000);
+        }
     },
 
-    /**
-     * 点击购买按钮
-     */
-    onBuyTap(e) {
-        const id = e.currentTarget.dataset.id;
-        const product = this.data.products.find(p => p.id === id);
+    applyTheme(isDark) {
+        // 1. 设置导航栏颜色
+        wx.setNavigationBarColor({
+            frontColor: isDark ? '#ffffff' : '#000000',
+            backgroundColor: isDark ? '#000000' : '#ffffff',
+            animation: { duration: 200, timingFunc: 'easeIn' }
+        });
 
-        wx.showModal({
-            title: product.name,
-            content: '购买功能开发中，敬请期待！\n\n价格：' + product.price,
-            showCancel: true,
-            cancelText: '取消',
-            confirmText: '知道了'
+        // 2. 设置页面背景色 (解决按钮白色缝隙)
+        wx.setBackgroundColor({
+            backgroundColor: isDark ? '#000000' : '#FFFFFF',
+            backgroundColorTop: isDark ? '#000000' : '#FFFFFF',
+            backgroundColorBottom: isDark ? '#000000' : '#FFFFFF'
+        });
+
+        // 3. 设置 TabBar 样式 (解决底部白色问题)
+        if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+            // Custom TabBar logic if existed
+        } else {
+            wx.setTabBarStyle({
+                backgroundColor: isDark ? '#000000' : '#FFFFFF',
+                color: isDark ? '#8E8E93' : '#999999',
+                selectedColor: isDark ? '#FFFFFF' : '#1D1D1F',
+                borderStyle: 'black'
+            });
+        }
+    },
+
+    login() {
+        wx.getUserProfile({
+            desc: '获取您的头像和昵称以登录',
+            success: (res) => {
+                this.setData({
+                    userInfo: res.userInfo,
+                    isLoggedIn: true
+                });
+                wx.showToast({ title: '欢迎回来!', icon: 'success' });
+            },
+            fail: (err) => {
+                console.error("Login failed", err);
+                wx.showToast({ title: '登录失败', icon: 'none' });
+            }
         });
     }
 });
