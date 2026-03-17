@@ -1,0 +1,115 @@
+/* pages/article_detail/article_detail.wxss */
+/* ==================== 状态栏+胶囊按钮占位区域 ==================== */
+.safe-area-top {
+  /* 状态栏高度 + 胶囊按钮区域高度 */
+  padding-top: env(safe-area-inset-top);
+  height: 88rpx; /* 胶囊按钮区域高度 */
+  width: 100%;
+}
+
+.container {
+  padding: 32rpx;
+  background-color: #FFFFFF;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.container.dark-mode {
+  background-color: #000000;
+}
+
+/* Header */
+.header {
+  margin-bottom: 40rpx;
+  border-bottom: 1px solid #E5E5EA;
+  padding-bottom: 24rpx;
+}
+
+.dark-mode .header {
+  border-bottom-color: #2C2C2E;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1D1D1F;
+  margin-bottom: 16rpx;
+  line-height: 1.3;
+}
+
+.dark-mode .title {
+  color: #FFFFFF;
+}
+
+.meta {
+  font-size: 24rpx;
+  color: #8E8E93;
+}
+
+/* Content */
+.content {
+  line-height: 1.8;
+}
+
+.paragraph {
+  font-size: 32rpx;
+  color: #333333;
+  margin-bottom: 32rpx;
+  text-align: justify;
+}
+
+.dark-mode .paragraph {
+  color: #D1D1D6;
+}
+
+.heading {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1D1D1F;
+  margin-top: 48rpx;
+  margin-bottom: 24rpx;
+}
+
+.dark-mode .heading {
+  color: #FFFFFF;
+}
+
+.highlight-box {
+  background-color: #F2F2F7;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin: 32rpx 0;
+  border-left: 8rpx solid #007AFF;
+}
+
+.dark-mode .highlight-box {
+  background-color: #1C1C1E;
+  border-left-color: #0A84FF;
+}
+
+.highlight-text {
+  font-size: 30rpx;
+  color: #1D1D1F;
+  font-weight: 500;
+}
+
+.dark-mode .highlight-text {
+  color: #FFFFFF;
+}
+
+.image-container {
+  margin: 32rpx 0;
+  text-align: center;
+}
+
+.article-image {
+  width: 100%;
+  border-radius: 12rpx;
+}
+
+.image-caption {
+  font-size: 24rpx;
+  color: #8E8E93;
+  margin-top: 12rpx;
+  display: block;
+}

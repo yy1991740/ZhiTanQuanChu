@@ -1,5 +1,9 @@
 // pages/index/index.js
 const bluetoothManager = require('../../utils/bluetooth.js');
+const storageManager = require('../../utils/storage.js');
+
+// 在 Page 定义前读取深色模式状态，确保初始渲染就是正确的颜色
+const initialDarkMode = wx.getStorageSync('darkMode') || false;
 
 Page({
     data: {
@@ -30,6 +34,10 @@ Page({
         dataCount: 0,
         totalConcentration: 0,
 
+        // 会话记录
+        sessionId: null,
+        sessionStartTime: null,
+
         // 模拟数据定时器（开发阶段使用）
         simulateTimer: null,
         isSimulating: false,
@@ -39,12 +47,22 @@ Page({
             onInit: null  // 将在onLoad中初始化
         },
 
-        // 深色模式
-        isDarkMode: false
+        // 深色模式 - 使用预读取的值
+        isDarkMode: initialDarkMode
     },
 
     onLoad() {
         console.log('页面加载');
+
+        // 注册到全局页面列表
+        const app = getApp();
+        if (app.globalData.pageRegistry) {
+            app.globalData.pageRegistry['index'] = this;
+        }
+
+        // 预先读取深色模式状态，避免闪白
+        const darkMode = wx.getStorageSync('darkMode') || false;
+        this.setData({ isDarkMode: darkMode });
 
         // 设置蓝牙回调
         this.setupBluetoothCallbacks();
@@ -54,6 +72,12 @@ Page({
     },
 
     onUnload() {
+        // 注销页面实例
+        const app = getApp();
+        if (app.globalData.pageRegistry) {
+            delete app.globalData.pageRegistry['index'];
+        }
+
         // 清理定时器
         if (this.data.simulateTimer) {
             clearInterval(this.data.simulateTimer);
@@ -64,25 +88,29 @@ Page({
         // 检测深色模式状态
         const darkMode = wx.getStorageSync('darkMode') || false;
         this.setData({ isDarkMode: darkMode });
+        this.applyTheme(darkMode);
+    },
+
+    applyTheme(isDark) {
         wx.setNavigationBarColor({
-            frontColor: darkMode ? '#ffffff' : '#000000',
-            backgroundColor: darkMode ? '#000000' : '#ffffff',
+            frontColor: isDark ? '#ffffff' : '#000000',
+            backgroundColor: isDark ? '#000000' : '#ffffff',
             animation: { duration: 200, timingFunc: 'easeIn' }
         });
         // 设置页面背景色
         wx.setBackgroundColor({
-            backgroundColor: darkMode ? '#000000' : '#F5F5F7',
-            backgroundColorTop: darkMode ? '#000000' : '#F5F5F7',
-            backgroundColorBottom: darkMode ? '#000000' : '#F5F5F7'
+            backgroundColor: isDark ? '#000000' : '#F5F5F7',
+            backgroundColorTop: isDark ? '#000000' : '#F5F5F7',
+            backgroundColorBottom: isDark ? '#000000' : '#F5F5F7'
         });
         // 设置 TabBar 样式
         if (typeof this.getTabBar === 'function' && this.getTabBar()) {
             // Custom TabBar logic if existed
         } else {
             wx.setTabBarStyle({
-                backgroundColor: darkMode ? '#000000' : '#FFFFFF',
-                color: darkMode ? '#8E8E93' : '#999999',
-                selectedColor: darkMode ? '#FFFFFF' : '#1D1D1F',
+                backgroundColor: isDark ? '#000000' : '#FFFFFF',
+                color: isDark ? '#8E8E93' : '#999999',
+                selectedColor: isDark ? '#FFFFFF' : '#1D1D1F',
                 borderStyle: 'black'
             });
         }
@@ -98,13 +126,24 @@ Page({
         };
 
         // 连接状态变化回调
-        bluetoothManager.onConnectionChange = (connected) => {
+        bluetoothManager.onConnectionChange = async (connected) => {
+            if (!connected) {
+                // 异常断开时，先保存会话数据
+                await this.saveCurrentSession();
+            }
+
             this.setData({
                 bluetoothConnected: connected,
                 bluetoothStatus: connected ? '已连接' : '未连接'
             });
 
             if (!connected) {
+                // 重置会话信息
+                this.setData({
+                    sessionId: null,
+                    sessionStartTime: null
+                });
+
                 wx.showToast({
                     title: '蓝牙已断开',
                     icon: 'none'
@@ -176,7 +215,10 @@ Page({
                             minConcentration: Infinity,
                             avgConcentration: 0,
                             dataCount: 0,
-                            totalConcentration: 0
+                            totalConcentration: 0,
+                            // 初始化会话信息
+                            sessionId: 'session_' + Date.now(),
+                            sessionStartTime: Date.now()
                         });
                     } catch (err) {
                         wx.hideLoading();
@@ -205,6 +247,15 @@ Page({
      * 断开蓝牙连接
      */
     async disconnectBluetooth() {
+        // 保存会话数据
+        await this.saveCurrentSession();
+
+        // 先清除会话信息，防止 onConnectionChange 回调再次保存
+        this.setData({
+            sessionId: null,
+            sessionStartTime: null
+        });
+
         await bluetoothManager.disconnect();
 
         // 重置统计数据
@@ -222,6 +273,40 @@ Page({
             title: '已断开连接',
             icon: 'none'
         });
+    },
+
+    /**
+     * 保存当前会话数据
+     */
+    async saveCurrentSession() {
+        // 检查是否有会话数据需要保存
+        if (!this.data.sessionId || !this.data.sessionStartTime || this.data.dataCount === 0) {
+            console.log('无会话数据需要保存');
+            return;
+        }
+
+        const endTime = Date.now();
+        const duration = Math.floor((endTime - this.data.sessionStartTime) / 1000); // 秒
+
+        const sessionData = {
+            sessionId: this.data.sessionId,
+            startTime: this.data.sessionStartTime,
+            endTime: endTime,
+            duration: duration,
+            avgConcentration: parseFloat(this.data.avgConcentration),
+            maxConcentration: this.data.maxConcentration,
+            minConcentration: this.data.minConcentration === Infinity ? 0 : this.data.minConcentration,
+            dataCount: this.data.dataCount
+        };
+
+        console.log('准备保存会话数据:', sessionData);
+
+        const success = await storageManager.saveSessionData(sessionData);
+        if (success) {
+            console.log('会话数据保存成功');
+        } else {
+            console.error('会话数据保存失败');
+        }
     },
 
     /**

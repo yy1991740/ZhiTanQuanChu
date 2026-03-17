@@ -1,68 +1,88 @@
 <!--pages/profile/profile.wxml-->
 <page-meta page-style="{{ isDarkMode ? 'background-color: #000000' : 'background-color: #FFFFFF' }}" />
 <view class="container {{isDarkMode ? 'dark-mode' : ''}}">
-  <!-- Top Navigation Bar Placeholder if using custom nav, but we use native for now -->
+  <!-- 状态栏占位区域 -->
+  <view class="safe-area-top"></view>
   
-  <!-- Content -->
   <view class="content">
     
-    <block wx:if="{{isLoggedIn}}">
-        <!-- User Profile Section -->
-        <view class="profile-header">
+    <!-- 未登录状态 -->
+    <block wx:if="{{!hasUserInfo}}">
+      <view class="login-container">
+        <view class="login-header">
+          <view class="app-logo-text">空气监测</view>
+          <text class="login-desc">完善信息以使用完整功能</text>
+        </view>
+        
+        <!-- 头像选择 -->
+        <view class="avatar-wrapper">
+          <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+            <image class="avatar-img" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+          </button>
+          <view class="avatar-tip">点击选择头像</view>
+        </view>
+        
+        <!-- 昵称输入 -->
+        <view class="input-wrapper">
+          <input 
+            type="nickname" 
+            class="nickname-input" 
+            placeholder="点击选择微信昵称" 
+            value="{{userInfo.nickName}}"
+            bind:change="onInputChange" 
+          />
+        </view>
+        
+        <button class="btn-primary" bindtap="saveToCloud">保存并登录</button>
+      </view>
+    </block>
+
+    <!-- 已登录状态 -->
+    <block wx:else>
+      <!-- User Profile Section -->
+      <view class="profile-header">
         <view class="avatar-container">
-            <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
-            <view class="status-dot"></view>
+          <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+          <view class="status-dot"></view>
         </view>
         <text class="user-name">{{userInfo.nickName}}</text>
-        <text class="user-email">{{userInfo.email}}</text>
-        </view>
+      </view>
 
-        <!-- Menu List -->
-        <view class="menu-list">
+      <!-- Menu List -->
+      <view class="menu-list">
         <block wx:for="{{menuList}}" wx:key="id">
-            <view class="menu-item" bindtap="onMenuTap" data-item="{{item}}">
+          <view class="menu-item" bindtap="onMenuTap" data-item="{{item}}">
             <view class="menu-main">
-                <!-- Icon -->
-                <view class="menu-icon-box">
-                    <view class="css-icon icon-history" wx:if="{{item.id === 'history'}}">
-                        <view class="chart-bar b1"></view>
-                        <view class="chart-bar b2"></view>
-                        <view class="chart-bar b3"></view>
-                    </view>
-                    <view class="css-icon icon-feedback" wx:if="{{item.id === 'feedback'}}">
-                        <view class="bubble-body"></view>
-                        <view class="bubble-tail"></view>
-                    </view>
-                    <view class="css-icon icon-darkmode" wx:if="{{item.id === 'darkmode'}}">
-                        <view class="moon-shape"></view>
-                    </view>
-                    <view class="css-icon icon-logout" wx:if="{{item.id === 'logout'}}">
-                        <view class="power-circle"></view>
-                        <view class="power-line"></view>
-                    </view>
+              <!-- Icon -->
+              <view class="menu-icon-box">
+                <view class="css-icon icon-history" wx:if="{{item.id === 'history'}}">
+                  <view class="chart-bar b1"></view>
+                  <view class="chart-bar b2"></view>
+                  <view class="chart-bar b3"></view>
                 </view>
-                
-                <text class="menu-text">{{item.text}}</text>
+                <view class="css-icon icon-feedback" wx:if="{{item.id === 'feedback'}}">
+                  <view class="bubble-body"></view>
+                  <view class="bubble-tail"></view>
+                </view>
+                <view class="css-icon icon-darkmode" wx:if="{{item.id === 'darkmode'}}">
+                  <view class="moon-shape"></view>
+                </view>
+                <view class="css-icon icon-logout" wx:if="{{item.id === 'logout'}}">
+                  <view class="power-circle"></view>
+                  <view class="power-line"></view>
+                </view>
+              </view>
+              
+              <text class="menu-text">{{item.text}}</text>
             </view>
             
             <view class="menu-right">
-                <text class="arrow" wx:if="{{item.showArrow}}">></text>
-                <text class="status-text" wx:if="{{item.id === 'darkmode'}}">{{isDarkMode ? '开' : '关'}}</text>
+              <text class="arrow" wx:if="{{item.showArrow}}">></text>
+              <text class="status-text" wx:if="{{item.id === 'darkmode'}}">{{isDarkMode ? '开' : '关'}}</text>
             </view>
-            </view>
+          </view>
         </block>
-        </view>
-    </block>
-
-    <block wx:else>
-        <view class="login-container">
-            <view class="login-header">
-                <image class="app-logo" src="/images/icons/logo.png" wx:if="{{false}}"></image> <!-- Placeholder -->
-                <view class="app-logo-text">空气监测</view>
-                <text class="login-desc">请登录以访问您的个人主页</text>
-            </view>
-            <button class="btn-primary" bindtap="login">微信一键登录</button>
-        </view>
+      </view>
     </block>
 
   </view>

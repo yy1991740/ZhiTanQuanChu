@@ -1,0 +1,48 @@
+<!--pages/article_detail/article_detail.wxml-->
+<page-meta page-style="{{ isDarkMode ? 'background-color: #000000' : 'background-color: #FFFFFF' }}" />
+<view class="container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 状态栏占位区域 -->
+  <view class="safe-area-top"></view>
+
+  <!-- Header -->
+  <view class="header" wx:if="{{article}}">
+    <view class="title">{{article.title}}</view>
+    <view class="meta">
+      <text class="date">{{article.date}}</text>
+    </view>
+  </view>
+
+  <!-- Content -->
+  <view class="content" wx:if="{{article}}">
+    <block wx:for="{{article.content}}" wx:key="index">
+      
+      <!-- Paragraph -->
+      <view class="paragraph" wx:if="{{item.type === 'paragraph'}}">
+        {{item.text}}
+      </view>
+
+      <!-- Heading -->
+      <view class="heading" wx:if="{{item.type === 'heading'}}">
+        {{item.text}}
+      </view>
+
+      <!-- Highlight -->
+      <view class="highlight-box" wx:if="{{item.type === 'highlight'}}">
+        <text class="highlight-text">{{item.text}}</text>
+      </view>
+
+      <!-- Image -->
+      <view class="image-container" wx:if="{{item.type === 'image'}}">
+        <image class="article-image" src="{{item.src}}" mode="widthFix"></image>
+        <text class="image-caption" wx:if="{{item.caption}}">{{item.caption}}</text>
+      </view>
+
+    </block>
+  </view>
+
+  <!-- Loading / Empty State -->
+  <view class="empty-state" wx:else>
+    <text>文章加载中...</text>
+  </view>
+
+</view>

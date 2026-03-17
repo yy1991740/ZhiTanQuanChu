@@ -1,0 +1,379 @@
+/* pages/history/history.wxss */
+
+/* 容器 */
+.container {
+  min-height: 100vh;
+  background-color: #F5F5F7;
+  transition: background-color 0.3s;
+}
+
+.container.dark-mode {
+  background-color: #000000;
+}
+
+/* 状态栏占位 */
+.safe-area-top {
+  /* 状态栏高度 + 胶囊按钮区域高度 */
+  padding-top: env(safe-area-inset-top);
+  height: 88rpx;
+  width: 100%;
+  background-color: #FFFFFF;
+}
+
+.dark-mode .safe-area-top {
+  background-color: #000000;
+}
+
+/* 自定义导航栏 */
+.custom-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 16px;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E5E5EA;
+}
+
+.dark-mode .custom-navbar {
+  background-color: #000000;
+  border-bottom-color: #1C1C1E;
+}
+
+.navbar-back {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.back-icon {
+  font-size: 32px;
+  color: #1D1D1F;
+  font-weight: 300;
+}
+
+.dark-mode .back-icon {
+  color: #FFFFFF;
+}
+
+.navbar-title {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1D1D1F;
+}
+
+.dark-mode .navbar-title {
+  color: #FFFFFF;
+}
+
+.navbar-action {
+  width: 60px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.action-text {
+  font-size: 15px;
+  color: #007AFF;
+}
+
+.dark-mode .action-text {
+  color: #0A84FF;
+}
+
+/* 内容区域 */
+.content {
+  padding: 20px 16px;
+}
+
+/* 统计卡片 */
+.stats-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.dark-mode .stats-card {
+  background: #1C1C1E;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.04);
+}
+
+.stats-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1D1D1F;
+  margin-bottom: 16px;
+}
+
+.dark-mode .stats-title {
+  color: #FFFFFF;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #007AFF;
+  margin-bottom: 4px;
+}
+
+.dark-mode .stat-value {
+  color: #0A84FF;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: #8E8E93;
+}
+
+.dark-mode .stat-label {
+  color: #636366;
+}
+
+/* 列表头部 */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.list-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1D1D1F;
+}
+
+.dark-mode .list-title {
+  color: #FFFFFF;
+}
+
+.list-count {
+  font-size: 14px;
+  color: #8E8E93;
+}
+
+.dark-mode .list-count {
+  color: #636366;
+}
+
+/* 会话卡片 */
+.session-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.dark-mode .session-card {
+  background: #1C1C1E;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.04);
+}
+
+/* 会话头部 */
+.session-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E5E5EA;
+  margin-bottom: 12px;
+}
+
+.dark-mode .session-header {
+  border-bottom-color: #2C2C2E;
+}
+
+.session-time {
+  flex: 1;
+}
+
+.time-label {
+  display: block;
+  font-size: 12px;
+  color: #8E8E93;
+  margin-bottom: 4px;
+}
+
+.dark-mode .time-label {
+  color: #636366;
+}
+
+.time-value {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1D1D1F;
+}
+
+.dark-mode .time-value {
+  color: #FFFFFF;
+}
+
+.session-duration {
+  background: #F5F5F7;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+.dark-mode .session-duration {
+  background: #2C2C2E;
+}
+
+.duration-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #007AFF;
+}
+
+.dark-mode .duration-value {
+  color: #0A84FF;
+}
+
+/* 会话统计 */
+.session-stats {
+  margin-bottom: 12px;
+}
+
+.stat-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.stat-row:last-child {
+  margin-bottom: 0;
+}
+
+.stat-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-name {
+  font-size: 12px;
+  color: #8E8E93;
+}
+
+.dark-mode .stat-name {
+  color: #636366;
+}
+
+.stat-data {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1D1D1F;
+}
+
+.dark-mode .stat-data {
+  color: #FFFFFF;
+}
+
+.stat-data.highlight-max {
+  color: #FF3B30;
+}
+
+.dark-mode .stat-data.highlight-max {
+  color: #FF453A;
+}
+
+.stat-data.highlight-min {
+  color: #34C759;
+}
+
+.dark-mode .stat-data.highlight-min {
+  color: #32D74B;
+}
+
+/* 会话底部 */
+.session-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #E5E5EA;
+}
+
+.dark-mode .session-footer {
+  border-top-color: #2C2C2E;
+}
+
+.session-id {
+  font-size: 11px;
+  color: #C7C7CC;
+  font-family: 'Courier New', monospace;
+}
+
+.dark-mode .session-id {
+  color: #48484A;
+}
+
+.delete-btn {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: #FF3B30;
+}
+
+.delete-text {
+  font-size: 13px;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #8E8E93;
+  margin-bottom: 8px;
+}
+
+.dark-mode .empty-text {
+  color: #636366;
+}
+
+.empty-tip {
+  font-size: 14px;
+  color: #C7C7CC;
+  text-align: center;
+}
+
+.dark-mode .empty-tip {
+  color: #48484A;
+}

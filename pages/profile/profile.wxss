@@ -1,5 +1,13 @@
 /* pages/profile/profile.wxss */
 
+/* ==================== 状态栏+胶囊按钮占位区域 ==================== */
+.safe-area-top {
+  /* 状态栏高度 + 胶囊按钮区域高度 */
+  padding-top: env(safe-area-inset-top);
+  height: 88rpx; /* 胶囊按钮区域高度 */
+  width: 100%;
+}
+
 .container {
   min-height: 100vh;
   background: #FFFFFF;
@@ -251,4 +259,69 @@
 }
 
 /* Logout icon keeps red */
+
+/* ==================== 头像选择区域 ==================== */
+.avatar-wrapper {
+  margin: 40rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-btn {
+  padding: 0 !important;
+  width: 160rpx !important;
+  height: 160rpx !important;
+  border-radius: 50%;
+  background: none !important;
+  position: relative;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+
+.avatar-btn::after {
+  border: none !important;
+}
+
+.avatar-wrapper .avatar-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid #E5E5EA;
+}
+
+.avatar-tip {
+  font-size: 22rpx;
+  color: #8E8E93;
+  margin-top: 16rpx;
+  text-align: center;
+}
+
+/* ==================== 昵称输入区域 ==================== */
+.input-wrapper {
+  width: 100%;
+  margin-bottom: 60rpx;
+}
+
+.nickname-input {
+  border-bottom: 2rpx solid #E5E5EA;
+  padding: 24rpx 40rpx;
+  text-align: center;
+  font-size: 32rpx;
+  color: #1D1D1F;
+}
+
+/* ==================== Dark Mode - Avatar & Input ==================== */
+.dark-mode .avatar-wrapper .avatar-img {
+  border-color: #3A3A3C;
+}
+
+.dark-mode .nickname-input {
+  border-bottom-color: #3A3A3C;
+  color: #FFFFFF;
+}
+
+.dark-mode .avatar-tip {
+  color: #636366;
+}
 

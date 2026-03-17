@@ -1,6 +1,9 @@
 <!--pages/index/index.wxml-->
 <page-meta page-style="{{ isDarkMode ? 'background-color: #000000' : 'background-color: #F5F5F7' }}" />
 <view class="container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 状态栏占位区域 -->
+  <view class="safe-area-top"></view>
+  
   <!-- 顶部状态栏 -->
   <view class="status-bar">
     <view class="status-item">

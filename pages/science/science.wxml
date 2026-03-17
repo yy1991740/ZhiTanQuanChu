@@ -1,6 +1,9 @@
 <!--pages/science/science.wxml-->
 <page-meta page-style="{{ isDarkMode ? 'background-color: #000000' : 'background-color: #F9FAFB' }}" />
 <view class="container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 状态栏占位区域 -->
+  <view class="safe-area-top"></view>
+
   <view class="page-header">
     <text class="header-title">甲醛科普知识</text>
     <text class="header-subtitle">了解甲醛，守护健康</text>

@@ -1,9 +1,17 @@
 /* pages/science/science.wxss - Minimalist Design (Index Style) */
 
+/* ==================== 状态栏+胶囊按钮占位区域 ==================== */
+.safe-area-top {
+  /* 状态栏高度 + 胶囊按钮区域高度 */
+  padding-top: env(safe-area-inset-top);
+  height: 88rpx; /* 胶囊按钮区域高度 */
+  width: 100%;
+}
+
 .container {
   min-height: 100vh;
   background: #F9FAFB;
-  padding: 24rpx;
+  padding: 0 24rpx 24rpx;
 }
 
 /* ==================== 页面头部 (Minimalist) ==================== */
@@ -44,7 +52,7 @@
   gap: 24rpx;
   box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.02); /* 极简阴影 */
   border: 1px solid rgba(0, 0, 0, 0.02);
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .article-card:active {

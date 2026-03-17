@@ -1,13 +1,21 @@
 /* pages/index/index.wxss - Premium Tech Design */
 
+/* ==================== 状态栏+胶囊按钮占位区域 ==================== */
+.safe-area-top {
+  /* 状态栏高度 + 胶囊按钮区域高度 */
+  padding-top: env(safe-area-inset-top);
+  height: 88rpx; /* 胶囊按钮区域高度 */
+  width: 100%;
+}
+
 .container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 12rpx 32rpx 100rpx; /* 减少顶部和底部padding，内容上移 */
+  padding: 0 32rpx 100rpx;
   background: #F9FAFB;
   box-sizing: border-box;
-  overflow: hidden; /* 禁止滚动 */
+  overflow: hidden;
 }
 
 /* ==================== 顶部状态栏 (胶囊风格) ==================== */
@@ -201,6 +209,11 @@
 
 .dashboard.safe .status-label {
   color: #007AFF;
+}
+
+.dashboard.alarm .status-label {
+  color: #FF3B30;
+  background: rgba(255, 59, 48, 0.1);
 }
 
 .threshold-hint {
@@ -406,6 +419,16 @@ page.dark-mode-page {
 
 .dark-mode .status-label {
   background: rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode .dashboard.safe .status-label {
+  color: #0A84FF;
+  background: rgba(10, 132, 255, 0.15);
+}
+
+.dark-mode .dashboard.alarm .status-label {
+  color: #FF453A;
+  background: rgba(255, 69, 58, 0.2);
 }
 
 .dark-mode .data-panel {

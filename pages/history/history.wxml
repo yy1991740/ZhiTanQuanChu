@@ -1,0 +1,103 @@
+<!--pages/history/history.wxml-->
+<page-meta page-style="{{ isDarkMode ? 'background-color: #000000' : 'background-color: #F5F5F7' }}" />
+<view class="container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 状态栏占位区域 -->
+  <view class="safe-area-top"></view>
+  
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-back" bindtap="navigateBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <view class="navbar-title">历史数据</view>
+    <view class="navbar-action" bindtap="clearAll">
+      <text class="action-text">清空</text>
+    </view>
+  </view>
+
+  <view class="content">
+    <!-- 统计信息卡片 -->
+    <view class="stats-card" wx:if="{{hasData && statistics}}">
+      <view class="stats-title">数据统计</view>
+      <view class="stats-grid">
+        <view class="stat-item">
+          <view class="stat-value">{{statistics.totalSessions}}</view>
+          <view class="stat-label">总会话数</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{statistics.overallAvgConcentration}}</view>
+          <view class="stat-label">平均浓度</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{statistics.overallMaxConcentration}}</view>
+          <view class="stat-label">最高浓度</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{statistics.avgDuration}}秒</view>
+          <view class="stat-label">平均时长</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 历史记录列表 -->
+    <view class="history-list" wx:if="{{hasData}}">
+      <view class="list-header">
+        <text class="list-title">会话记录</text>
+        <text class="list-count">共 {{historyList.length}} 条</text>
+      </view>
+
+      <view class="session-card" wx:for="{{historyList}}" wx:key="sessionId">
+        <view class="session-header">
+          <view class="session-time">
+            <text class="time-label">开始时间</text>
+            <text class="time-value">{{formatTime(item.startTime)}}</text>
+          </view>
+          <view class="session-duration">
+            <text class="duration-value">{{formatDuration(item.duration)}}</text>
+          </view>
+        </view>
+
+        <view class="session-stats">
+          <view class="stat-row">
+            <view class="stat-col">
+              <text class="stat-name">平均浓度</text>
+              <text class="stat-data">{{item.avgConcentration}} mg/m³</text>
+            </view>
+            <view class="stat-col">
+              <text class="stat-name">数据点数</text>
+              <text class="stat-data">{{item.dataCount}} 个</text>
+            </view>
+          </view>
+          <view class="stat-row">
+            <view class="stat-col">
+              <text class="stat-name">最高浓度</text>
+              <text class="stat-data highlight-max">{{item.maxConcentration}} mg/m³</text>
+            </view>
+            <view class="stat-col">
+              <text class="stat-name">最低浓度</text>
+              <text class="stat-data highlight-min">{{item.minConcentration}} mg/m³</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="session-footer">
+          <text class="session-id">会话ID: {{item.sessionId}}</text>
+          <view class="delete-btn" bindtap="deleteSession" data-id="{{item.sessionId}}">
+            <text class="delete-text">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!hasData}}">
+      <view class="empty-icon-chart">
+        <view class="chart-bar-empty bar1"></view>
+        <view class="chart-bar-empty bar2"></view>
+        <view class="chart-bar-empty bar3"></view>
+      </view>
+      <text class="empty-text">暂无历史数据</text>
+      <text class="empty-tip">连接设备后会自动记录会话数据</text>
+    </view>
+  </view>
+</view>

@@ -2,12 +2,16 @@
     "pages": [
         "pages/index/index",
         "pages/science/science",
-        "pages/profile/profile"
+        "pages/profile/profile",
+        "pages/history/history",
+        "pages/feedback/feedback",
+        "pages/article_detail/article_detail"
     ],
     "window": {
         "navigationBarTitleText": "甲醛检测",
         "navigationBarBackgroundColor": "#ffffff",
         "navigationBarTextStyle": "black",
+        "navigationStyle": "custom",
         "backgroundColor": "#F5F5F7",
         "backgroundTextStyle": "dark",
         "enablePullDownRefresh": false

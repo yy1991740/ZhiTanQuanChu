@@ -1,0 +1,90 @@
+<!--pages/feedback/feedback.wxml-->
+<page-meta page-style="{{ isDarkMode ? 'background-color: #000000' : 'background-color: #F5F5F7' }}" />
+<view class="container {{isDarkMode ? 'dark-mode' : ''}}">
+  <!-- 状态栏占位区域 -->
+  <view class="safe-area-top"></view>
+  
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-back" bindtap="navigateBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <view class="navbar-title">用户反馈</view>
+    <view class="navbar-placeholder"></view>
+  </view>
+
+  <view class="content">
+    <!-- 说明文字 -->
+    <view class="intro-section">
+      <text class="intro-text">请选择反馈类型并填写您的建议</text>
+    </view>
+
+    <!-- 反馈类型选择 -->
+    <view class="section">
+      <view class="section-title">反馈类型</view>
+      <view class="type-grid">
+        <view 
+          class="type-item {{selectedType === item.id ? 'selected' : ''}}" 
+          wx:for="{{feedbackTypes}}" 
+          wx:key="id"
+          bindtap="selectType"
+          data-id="{{item.id}}">
+          <!-- CSS图标 -->
+          <view class="type-icon-box">
+            <!-- 设备图标 -->
+            <view class="css-icon icon-device" wx:if="{{item.id === 'device'}}">
+              <view class="device-body"></view>
+              <view class="device-antenna"></view>
+            </view>
+            <!-- 功能图标 -->
+            <view class="css-icon icon-feature" wx:if="{{item.id === 'feature'}}">
+              <view class="bulb-top"></view>
+              <view class="bulb-bottom"></view>
+            </view>
+            <!-- 产品图标 -->
+            <view class="css-icon icon-product" wx:if="{{item.id === 'product'}}">
+              <view class="cart-body"></view>
+              <view class="cart-handle"></view>
+            </view>
+            <!-- 其他图标 -->
+            <view class="css-icon icon-other" wx:if="{{item.id === 'other'}}">
+              <view class="chat-bubble"></view>
+            </view>
+          </view>
+          <text class="type-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 反馈内容 -->
+    <view class="section">
+      <view class="section-title">反馈内容</view>
+      <textarea 
+        class="feedback-textarea"
+        placeholder="请详细描述您的建议或需求..."
+        placeholder-class="textarea-placeholder"
+        maxlength="500"
+        value="{{feedbackContent}}"
+        bindinput="onContentInput"
+      />
+      <view class="char-count">{{feedbackContent.length}}/500</view>
+    </view>
+
+    <!-- 联系方式（可选） -->
+    <view class="section">
+      <view class="section-title">联系方式 <text class="optional">（选填）</text></view>
+      <input 
+        class="contact-input"
+        placeholder="手机号或微信号，方便我们与您联系"
+        placeholder-class="input-placeholder"
+        value="{{contactInfo}}"
+        bindinput="onContactInput"
+      />
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <button class="submit-btn" bindtap="submitFeedback">提交反馈</button>
+    </view>
+  </view>
+</view>
